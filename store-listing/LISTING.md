@@ -15,7 +15,7 @@ Field-by-field values for the Overwolf developer console listing form. Built fro
 | Hero image (1920×560 PNG) | [assets/hero-1920x560.png](assets/hero-1920x560.png) |
 | Creator tile (400×320 PNG) | [assets/creator-tile-400x320.png](assets/creator-tile-400x320.png) |
 | Video URLs | none (optional) |
-| Screenshots (1200×675) | [assets/screenshots/](assets/screenshots/), upload in numbered order |
+| Screenshots (1200×675) | [assets/screenshots/](assets/screenshots/): JPG at quality 95, upload in numbered order |
 
 ## Notes
 

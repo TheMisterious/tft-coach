@@ -1,0 +1,35 @@
+CoachV is a post-match coach for Teamfight Tactics. While you play, it records your own match through Overwolf's game events. When the match ends, it turns that recording into a round-by-round report: what happened, when it happened, and the usual answer from that spot.
+
+During the game you only see a short "report ready" notice. No live advice, no account, no sign-in.
+
+HOW IT WORKS
+1. Play TFT with Overwolf running. CoachV starts with the game.
+2. Finish your match, or get knocked out.
+3. Press Ctrl+Shift+T. Your report opens on top of the game. You can rebind the hotkey.
+
+WHAT'S IN A REPORT
+- A grade and one priority fix: the note most worth working on, picked from rules linked to placement in real recorded games.
+- Grades in 13 categories: Economy, HP Management, Leveling, Rolling, Streak Management, Itemization, Traits, Augments, Positioning, Board Strength, Comp Direction, Combat Performance and Set Mechanics.
+- HP, gold, level and roll-spend charts for the whole match.
+- Game Plan: what your game was built around.
+- How the game went: the match in order, with each step linked to the next by TFT's own rules.
+- Key decisions at 2-1, 3-2, 4-1, 4-2 and 5-1: your HP, gold, level, streak and board at each spot, what you did there, and the usual lines from that spot with the condition each one needs.
+- The lobby: where you stood on HP and level against the other seven players at each stage, and how your fights against each of them went.
+- Every fight: each player round with the result, board value on both sides and each side's top damage unit.
+- Your usual game: this match next to your last 20, so you can see where it broke from your normal pattern.
+
+PLAYER TRENDS
+Once you have 15 recorded matches, Player Trends shows what links to your own placement across your games (HP entering stage 4, win streaks, missed interest and more) and groups your matches into play-style patterns with the average finish of each.
+
+COACHING YOU CAN TRUST
+Every rule in CoachV is checked against the placements of real recorded games. The report leads with the notes that are linked to how games finish and lists the rest as observations. It tells you what happened and the usual answer, not a verdict on every decision. Community guidelines, like HP thresholds, are labelled as guidelines.
+
+PRIVACY
+- Runs on your PC. Your matches and reports stay on your PC.
+- No account, no sign-in, no Riot API key.
+- Champion, item and trait data ship inside the app. The only network traffic is Overwolf's ad service, for one ad in the desktop window. Never in game.
+
+FAIR PLAY
+CoachV coaches only after the match is over. No in-game advice and no augment win rates.
+
+CoachV isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc.

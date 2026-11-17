@@ -1,0 +1,15 @@
+ABOUT THE CREATOR (max 720)
+TheMisterious is a solo developer and TFT player who builds CoachV in the open. The goal is a coach that tells the truth: every rule is tested against the placements of real recorded games before it can lead a report, and anything not yet confirmed is shown as an observation, not a verdict. If a report says something wrong or misses something that mattered, use the support link below. Every report of a bad note gets checked against the match it came from, and the fix goes into the next build.
+
+MAIN DOWNLOAD BUTTON
+App version (Overwolf installs it from the store). Manual link is only for apps hosted off-store.
+
+SOCIAL LINKS (optional)
+https://github.com/TheMisterious/tft-coach
+
+SUPPORT LINK (max 255)
+mailto:nothingmore0101@gmail.com
+(same address the uninstall survey in 0.2.5 already opens; alternative: https://github.com/TheMisterious/tft-coach/issues)
+
+VIDEO URLS
+None yet. Optional field: leave empty.

@@ -2,7 +2,7 @@
   "manifest_version": 1,
   "type": "WebApp",
   "meta": {
-    "name": "coachv — coach for TFT",
+    "name": "CoachV",
     "author": "TheMisterious",
     "version": "0.2.5",
     "minimum-overwolf-version": "0.236.0",

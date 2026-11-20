@@ -8,6 +8,7 @@ import { safeParseGep } from './safe-parse';
 import { isInTft, handleGameModeUpdate, getGameMode } from './game-mode-gate';
 import { appendEvent } from '../ledger/ledger';
 import { isPrivateSignal } from './private-signals';
+import { othersStillIn } from '../ledger/placement';
 
 type RawInfo = { feature: string; info: Record<string, Record<string, unknown>> };
 
@@ -31,6 +32,12 @@ export function setOnRoundStarted(cb: () => void): void { onRoundStartedCb = cb;
 // Prevent the info-update match_end path from double-firing the pipeline.
 let matchEndFiredFromInfo = false;
 export function resetMatchEndFlag(): void { matchEndFiredFromInfo = false; }
+
+// The latest roster.player_status, kept for one question at match end: is
+// anyone else still fighting in the round the player went out in? See
+// coachAfterKnockoutRound in background/main.ts.
+let lastRoster: unknown = null;
+export function othersStillInGame(): boolean { return othersStillIn(lastRoster); }
 
 // Exposed so the background window can feed getInfo() results into the same pipeline
 // that handles onInfoUpdates2, capturing state that was set before listener attachment.
@@ -133,6 +140,7 @@ function onInfo(payload: RawInfo): void {
     const value = safeParseGep(raw, null);
     console.log(`[listeners] info update: ${feature}.${key} =`, isPrivateSignal(feature, key) ? '(private, not kept)' : value);
     if (value === null) continue;
+    if (feature === 'roster' && key === 'player_status') lastRoster = value;
 
     // Update the game-mode gate whenever match_info.game_mode arrives.
     if (feature === 'match_info' && key === 'game_mode') {

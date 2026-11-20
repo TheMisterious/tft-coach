@@ -4,7 +4,7 @@
 // real 8th.
 
 import { describe, it, expect } from 'vitest';
-import { findFinalPlacement } from '../src/ledger/placement';
+import { findFinalPlacement, othersStillIn } from '../src/ledger/placement';
 import { reconstructSnapshots } from '../src/ledger/rounds';
 import type { LedgerEntry } from '../src/shared/types';
 
@@ -76,6 +76,57 @@ describe('same-round eliminations', () => {
   it('never overrides GEP me.placement', () => {
     expect(findFinalPlacement([...ledger(-2, -1), info('me', 'placement', 7, 5)]))
       .toEqual({ placement: 7, source: 'gep' });
+  });
+
+  it('reads the HP each player went out on, not the 0 GEP resets it to later', () => {
+    // A ledger kept open to round_end: by then GEP shows every dead player at 0.
+    const reset = roster({ me: { health: 0, rank: 7, localplayer: true }, foe: { health: 0, rank: 8 }, alive: { health: 50, rank: 0 } }, 5);
+    expect(findFinalPlacement([...ledger(-2, -1), reset])).toEqual({ placement: 8, source: 'rank' });
+    expect(findFinalPlacement([...ledger(-1, -2), reset])).toEqual({ placement: 7, source: 'rank' });
+  });
+
+  // The 2026-11-20 match: out at 6-2 on 0 HP with three others alive, one on
+  // 4 HP, who died in the same round a few seconds later. GEP said 4th; the
+  // game said 3rd. The opponent's death only reaches the ledger because the
+  // pipeline now waits for the round to end.
+  describe('an opponent who dies after the player, in the same round', () => {
+    const before = roster({ me: { health: 16, rank: 0, localplayer: true }, foe: { health: 4, rank: 0 }, a: { health: 26, rank: 0 }, b: { health: 22, rank: 0 } }, 1);
+    const meOut  = roster({ me: { health: 0, rank: 4, localplayer: true }, foe: { health: 4, rank: 0 }, a: { health: 26, rank: 0 }, b: { health: 22, rank: 0 } }, 3);
+    const foeOut = roster({ me: { health: 0, rank: 4, localplayer: true }, foe: { health: -9, rank: 3 }, a: { health: 26, rank: 0 }, b: { health: 22, rank: 0 } }, 6);
+    const roundEnd: LedgerEntry = { ts: 7, kind: 'event', name: 'round_end', data: '' };
+
+    it('places the player above them', () => {
+      expect(findFinalPlacement([before, roundStart(2), meOut, info('me', 'rank', 4, 3), foeOut, roundEnd]))
+        .toEqual({ placement: 3, source: 'rank' });
+    });
+
+    it("keeps GEP's rank when the ledger stops at match_end, as it used to", () => {
+      expect(findFinalPlacement([before, roundStart(2), meOut, info('me', 'rank', 4, 3)]))
+        .toEqual({ placement: 4, source: 'rank' });
+    });
+
+    it('leaves a death in a later round alone', () => {
+      expect(findFinalPlacement([before, roundStart(2), meOut, info('me', 'rank', 4, 3), roundEnd, roundStart(8),
+        roster({ me: { health: 0, rank: 4, localplayer: true }, foe: { health: -9, rank: 3 }, a: { health: 26, rank: 0 }, b: { health: 22, rank: 0 } }, 9)]))
+        .toEqual({ placement: 4, source: 'rank' });
+    });
+  });
+});
+
+describe('othersStillIn', () => {
+  it('is true while an opponent has no rank and HP above 0', () => {
+    expect(othersStillIn({ me: { health: 0, rank: 4, localplayer: true }, foe: { health: 4, rank: 0 } })).toBe(true);
+    expect(othersStillIn(JSON.stringify({ me: { health: 0, rank: 4, localplayer: true }, foe: { health: 4, rank: 0 } }))).toBe(true);
+  });
+
+  it('is false once every opponent is out, as when the player wins', () => {
+    expect(othersStillIn({ me: { health: 20, rank: 0, localplayer: true }, foe: { health: -3, rank: 2 } })).toBe(false);
+    expect(othersStillIn({ me: { health: 20, rank: 0, localplayer: true }, foe: { health: -3, rank: 0 } })).toBe(false);
+  });
+
+  it('is false without a roster to read', () => {
+    expect(othersStillIn(null)).toBe(false);
+    expect(othersStillIn('not json')).toBe(false);
   });
 });
 

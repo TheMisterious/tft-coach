@@ -18,6 +18,7 @@ import { attachListeners,
          resetMatchEndFlag,
          setOnGameModeChanged,
          setOnRoundStarted,
+         othersStillInGame,
          injectInfoUpdate }        from '../capture/listeners';
 import { getGameMode,
          resetGameMode,
@@ -93,7 +94,7 @@ function pushStatusToDesktop(): void {
 // The primary path is the onNewEvents 'match_end' event below; this fires when that doesn't.
 setOnMatchEnded(() => {
   console.log('[bg] match_end detected via info-update fallback');
-  runCoachingPipeline();
+  coachAfterKnockoutRound('info-update fallback');
 });
 
 // Wire callbacks so listeners can push state changes without circular imports.
@@ -178,6 +179,10 @@ function onGameClosed(): void {
   // even when neither match-id field ever arrives. runCoachingPipeline
   // already handles a null matchId (forceMatchId + flushSync) and aborts
   // cleanly if the resulting ledger turns out empty.
+  //
+  // A pending knockout-round wait ends here too: matchActive is still set
+  // while it waits, so this branch runs the pipeline with what was recorded.
+  cancelKnockoutWait('game closed');
   const matchId = getCurrentMatchId();
   if (state.matchActive && !state.isProcessing) {
     console.log('[bg] game closed with pending match — triggering pipeline (matchId:', matchId ?? '(none yet — will fall back)', ')');
@@ -295,13 +300,58 @@ function retrainPlayerProfile(): void {
 
 // The listeners.ts module calls appendEvent() for every GEP update.
 // When match_end fires, appendEvent flushes the ledger, then this handler runs.
-overwolf.games.events.onNewEvents.addListener(async (payload: any) => {
+overwolf.games.events.onNewEvents.addListener((payload: any) => {
   for (const ev of payload?.events ?? []) {
-    if (ev.name === 'match_end') {
-      await runCoachingPipeline();
-    }
+    if (ev.name === 'match_end') coachAfterKnockoutRound('match_end');
+    else if (ev.name === 'round_end' || ev.name === 'round_start') endKnockoutWait(ev.name);
   }
 });
+
+// ─── Waiting out the round the player was knocked out in ─────────────────────
+// match_end fires the moment the local player is knocked out, while other
+// fights of that round can still be running. Anyone who dies in one of them
+// is placed against the player by TFT's same-round rule (see
+// applySameRoundTiebreak in ledger/placement.ts), which can put them below the
+// player. On 2026-11-20 a 3rd was reported as a 4th: the player went out at
+// 6-2 with three others alive, one on 4 HP, who died in the same round about
+// four seconds later. GEP sent that roster update, then round_end, within six
+// seconds of match_end — but the pipeline had already run and reset the
+// ledger, so neither was recorded.
+//
+// So while anyone else is still in, the pipeline waits for the round to end
+// (round_end, or round_start if that is lost), and the ledger keeps
+// recording meanwhile. The game closing ends the wait at once (onGameClosed),
+// and the cap stops a round_end GEP never sends from holding the report.
+const KNOCKOUT_ROUND_CAP_MS = 60_000;
+let knockoutWait: ReturnType<typeof setTimeout> | null = null;
+
+function coachAfterKnockoutRound(trigger: string): void {
+  const state = (window as any).appState;
+  if (knockoutWait != null || state.isProcessing) return;
+  // After this session's report, the existing guard in runCoachingPipeline
+  // discards spectating noise; nothing to wait for.
+  if (state.pipelineRanThisSession || !othersStillInGame()) {
+    runCoachingPipeline();
+    return;
+  }
+  console.log('[bg] knocked out (', trigger, ') with others still in the round — waiting for it to end before coaching');
+  showInGameToast('Waiting for this round to finish to confirm your placement…');
+  knockoutWait = setTimeout(() => endKnockoutWait('cap reached'), KNOCKOUT_ROUND_CAP_MS);
+}
+
+function endKnockoutWait(reason: string): void {
+  if (!cancelKnockoutWait(reason)) return;
+  runCoachingPipeline();
+}
+
+// Clears a pending wait without running anything. True if one was pending.
+function cancelKnockoutWait(reason: string): boolean {
+  if (knockoutWait == null) return false;
+  clearTimeout(knockoutWait);
+  knockoutWait = null;
+  console.log('[bg] knockout round wait over (', reason, ')');
+  return true;
+}
 
 async function runCoachingPipeline(): Promise<void> {
   const state = (window as any).appState;

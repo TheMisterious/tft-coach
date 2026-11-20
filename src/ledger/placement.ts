@@ -45,16 +45,28 @@ interface RosterPlayer { health?: number; rank?: number; localplayer?: boolean }
 // 8th (2026-11-09, both players died in 4-6, at -1 and -2 HP) came through
 // as a 7th.
 //
+// The group includes anyone who died after the player in that round, which
+// only the ledger kept open past match_end can show (background/main.ts waits
+// for the round to end). A recorded 4th (2026-11-20, 6-2) was really a 3rd:
+// the player went out on 0 HP while an opponent on 4 HP was still fighting,
+// and that opponent died a few seconds later in the same round.
+//
+// HP is each player's lowest, not their latest. GEP shows a knocked-out
+// player's real HP (-9, -4, -12 in one match) and resets it to 0 a few seconds
+// later, so the latest roster of a ledger that runs on to round_end would read
+// as all 0 and the re-order would never happen.
+//
 // Re-ordered only when every player in that round's group has a real final
 // HP: all at or below 0, and not all exactly 0. Older ledgers keep the last HP
 // from before the fatal round, or 0 for everyone, and re-ordering those would
 // invent a placement rather than fix one. Across 90 recorded matches this
-// changes exactly the one above.
+// changed exactly the 2026-11-09 one above.
 export function applySameRoundTiebreak(entries: LedgerEntry[], rank: number): number {
   let round = 0;
   let roster: Record<string, RosterPlayer> = {};
   const startHp: Array<Record<string, number | undefined>> = [{}];
   const rankedInRound = new Map<string, number>();
+  const lowestHp = new Map<string, number>();
 
   for (const e of entries) {
     if (e.kind === 'event') {
@@ -70,6 +82,8 @@ export function applySameRoundTiebreak(entries: LedgerEntry[], rank: number): nu
     roster = players;
     for (const [name, p] of Object.entries(players)) {
       if ((p?.rank ?? 0) > 0 && !rankedInRound.has(name)) rankedInRound.set(name, round);
+      const health = Number(p?.health);
+      if (Number.isFinite(health) && health < (lowestHp.get(name) ?? Infinity)) lowestHp.set(name, health);
     }
   }
 
@@ -79,7 +93,7 @@ export function applySameRoundTiebreak(entries: LedgerEntry[], rank: number): nu
   const group = [...rankedInRound].filter(([, r]) => r === myRound).map(([name]) => name);
   if (group.length < 2) return rank;
 
-  const hp = (name: string) => Number(roster[name]?.health);
+  const hp = (name: string) => lowestHp.get(name) ?? NaN;
   if (group.some(name => !Number.isFinite(hp(name)) || hp(name) > 0)) return rank;
   if (group.every(name => hp(name) === 0)) return rank;
 
@@ -92,6 +106,18 @@ export function applySameRoundTiebreak(entries: LedgerEntry[], rank: number): nu
   });
   const ranks = group.map(name => roster[name].rank ?? 0).sort((a, b) => a - b);
   return ranks[order.indexOf(me)];
+}
+
+// Whether anyone besides the local player is still in the game, by one GEP
+// roster.player_status value: no rank yet and HP above 0. At match_end this
+// says whether others in the knockout round are still fighting, and so could
+// still die in it. No roster at all is false: without one there is nothing
+// the same-round re-order could use, so nothing is worth waiting for.
+export function othersStillIn(rosterValue: unknown): boolean {
+  const players = safeParseGep<Record<string, RosterPlayer> | null>(rosterValue, null);
+  if (!players || typeof players !== 'object') return false;
+  return Object.values(players).some(p =>
+    p != null && p.localplayer !== true && !((p.rank ?? 0) > 0) && !(Number(p.health) <= 0));
 }
 
 function lastValid<S extends Exclude<PlacementSource, 'none'>>(

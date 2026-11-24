@@ -1,6 +1,6 @@
 {
   "name": "coachv",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Offline TFT post-match coaching app built on Overwolf",
   "license": "MIT",
   "scripts": {

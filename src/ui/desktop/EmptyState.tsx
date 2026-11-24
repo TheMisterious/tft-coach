@@ -23,7 +23,7 @@ export function EmptyState({ hasHistory }: Props) {
   return (
     <div className={styles.root}>
       <div className={styles.title}>
-        {hasHistory ? 'No match selected' : 'Welcome to coachv'}
+        {hasHistory ? 'No match selected' : 'Welcome to CoachV'}
       </div>
       {!hasSeenIntro && !hasHistory && (
         <div className={styles.subtext}>

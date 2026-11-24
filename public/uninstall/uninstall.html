@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>coachv — uninstall</title>
+  <title>CoachV — uninstall</title>
   <style>
     /* Overwolf runs the uninstall window in the background: it must never
        paint UI. Keep the document blank and non-interactive. */
@@ -41,10 +41,10 @@
     var context = (window.location.search || '').replace(/^\?/, '') || '(none)';
 
     return [
-      'Thanks for trying coachv. Telling us why you uninstalled takes 30 seconds',
+      'Thanks for trying CoachV. Telling us why you uninstalled takes 30 seconds',
       'and is the only feedback channel we have — nothing is collected from the app.',
       '',
-      '1) Why did you uninstall coachv?',
+      '1) Why did you uninstall CoachV?',
       '   ',
       '',
       '2) What did you expect it to do that it did not do?',
@@ -66,7 +66,7 @@
     if (opened) return;
     opened = true;
 
-    var subject = 'coachv uninstall feedback (v' + version + ')';
+    var subject = 'CoachV uninstall feedback (v' + version + ')';
     var body    = buildBody(version);
     var url     = gmailComposeUrl(subject, body);
 

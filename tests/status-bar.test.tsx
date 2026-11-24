@@ -17,7 +17,7 @@ describe('StatusBar', () => {
 
   it('labels the hotkey by what it does', () => {
     const html = renderToStaticMarkup(<StatusBar status="no_game" />);
-    expect(html).toContain('Show/hide coachv:');
+    expect(html).toContain('Show/hide CoachV:');
     expect(html).not.toMatch(/overlay/i);
   });
 });

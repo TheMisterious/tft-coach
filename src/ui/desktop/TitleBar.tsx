@@ -105,7 +105,7 @@ export function TitleBar() {
         onDoubleClick={toggleMaximize}
       >
         <img className={styles.icon} src="../icons/IconMouseOver.png" alt="" />
-        <span className={styles.title}>coachv</span>
+        <span className={styles.title}>CoachV</span>
         {version && <span className={styles.version}>v{version}</span>}
       </div>
 

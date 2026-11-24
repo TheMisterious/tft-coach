@@ -64,7 +64,7 @@ export function StatusBar({ status }: { status: AppStatus }) {
 
       {/* The hotkey shows, focuses or minimizes this window (desktop-toggle.ts);
           coachv has no overlay, so the label must not say "overlay". */}
-      <span style={{ color: '#6c7086' }}>Show/hide coachv:</span>
+      <span style={{ color: '#6c7086' }}>Show/hide CoachV:</span>
       {capturing ? (
         <span style={{ color: '#f9e2af', fontWeight: 600 }}>Press a key…</span>
       ) : (

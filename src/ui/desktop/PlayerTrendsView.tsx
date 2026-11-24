@@ -212,8 +212,8 @@ function ProgressBanner({ profile }: { profile: PlayerProfile | null }) {
         <div className={styles.progressFill} style={{ width: `${pct}%` }} />
       </div>
       <p className={styles.bannerText}>
-        Player Trends is built from the matches coachv records on this PC — no account or sign-in needed.
-        Keep coachv running while you play, and your own patterns replace the example below
+        Player Trends is built from the matches CoachV records on this PC — no account or sign-in needed.
+        Keep CoachV running while you play, and your own patterns replace the example below
         after {TRENDS_MIN_MATCHES} recorded matches.
       </p>
       {profile && profile.skippedStaleSchemaCount > 0 && (

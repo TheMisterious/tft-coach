@@ -43,6 +43,34 @@ export function toggleDesktopWindow(): void {
   });
 }
 
+// Clicking the app in the Overwolf dock (or the store's Launch button) while
+// coachv is already running fires onAppLaunchTriggered instead of starting a
+// new instance. Without a listener Overwolf only restores the window, which
+// leaves it behind whatever fullscreen app owns the monitor (Overwolf QA, 1.0.0:
+// "window is not brought to the front by the dock"). A launch the user asked
+// for always shows the window and takes focus, even if it was already showing.
+// Game launches are skipped: the app must not jump over the game as it starts.
+export function registerAppLaunchHandler(): void {
+  const launch = overwolf.extensions?.onAppLaunchTriggered;
+  if (!launch) {
+    console.error('[launch] overwolf.extensions.onAppLaunchTriggered unavailable');
+    return;
+  }
+  launch.addListener((event: { origin?: string }) => {
+    const origin = event?.origin ?? '';
+    if (origin.includes('gamelaunchevent')) return;
+    showDesktopWindow();
+  });
+}
+
+export function showDesktopWindow(): void {
+  overwolf.windows.obtainDeclaredWindow('desktop', (res: any) => {
+    if (!res?.success) return;
+    const win = res.window;
+    ensureWindowOnScreen(win, () => overwolf.windows.restore(win.id, () => focusWindow(win.id)));
+  });
+}
+
 // grabFocus=true is what brings a desktop window in front of a fullscreen
 // game (Overwolf minimizes the game to do it); without it the window is raised
 // behind the game. Only ever called from an explicit hotkey press — the

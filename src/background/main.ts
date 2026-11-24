@@ -40,7 +40,7 @@ import { saveMatch, loadMatch, listRecentMatches, loadAllFeatureRecords, savePla
 import { summarizeLedgerCoverage, formatLedgerCoverage, sampleRawValues, formatRawSamples } from '../ledger/diagnostics';
 import { ensureWindowOnScreen } from './window-position';
 import { readHotkeyBinding } from '../shared/hotkey';
-import { registerToggleHotkey } from './desktop-toggle';
+import { registerToggleHotkey, registerAppLaunchHandler } from './desktop-toggle';
 
 // ─── State ────────────────────────────────────────────────────────────────────
 
@@ -690,6 +690,7 @@ function showInGameToast(message: string): void {
 
 // See desktop-toggle.ts for why this is a custom hotkey that takes focus.
 registerToggleHotkey();
+registerAppLaunchHandler();
 
 // ─── Stored Riot account data from earlier builds ─────────────────────────────
 // 0.1.0/0.1.1 stored a pasted personal Riot API key under tft:settings, and the

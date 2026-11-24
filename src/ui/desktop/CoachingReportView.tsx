@@ -241,7 +241,7 @@ export function CoachingReportView({ report, history, onSelectMatch, activeMatch
 
             {/* Required Riot disclaimer */}
             <footer style={{ marginTop: 32, fontSize: 11, color: '#45475a', lineHeight: 1.5 }}>
-              coachv isn&apos;t endorsed by Riot Games and doesn&apos;t reflect the views or
+              CoachV isn&apos;t endorsed by Riot Games and doesn&apos;t reflect the views or
               opinions of Riot Games or anyone officially involved in producing or managing Riot
               Games properties. Riot Games, and all associated properties are trademarks or
               registered trademarks of Riot Games, Inc.

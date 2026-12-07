@@ -1,0 +1,31 @@
+.root { margin: 4px 0 24px; }
+.headline { font-size: 18px; font-weight: 600; color: #cdd6f4; margin: 0 0 12px; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-bottom: 16px; }
+.card { background: #181825; border: 1px solid #313244; border-radius: 8px; padding: 12px 14px; }
+.label { font-size: 11px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: #9399b2; margin-bottom: 4px; }
+.big { font-size: 15px; font-weight: 600; color: #cdd6f4; margin-bottom: 6px; }
+.warn { color: #fab387; }
+.text { font-size: 12.5px; line-height: 1.5; color: #bac2de; margin: 4px 0 0; }
+.muted { color: #9399b2; font-size: 12px; }
+.bars { margin: 6px 0; }
+.bar { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: #9399b2; margin-bottom: 4px; }
+.bar > span:first-child { width: 64px; }
+.bar > span:last-child { min-width: 42px; text-align: right; }
+.track { flex: 1; height: 9px; background: #313244; border-radius: 5px; position: relative; }
+.fillShown { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: #a6e3a1; }
+.range { position: absolute; top: -2px; bottom: -2px; border: 1px solid #9399b2; border-radius: 4px; background: rgba(147, 153, 178, 0.25); }
+.list { margin: 6px 0 0; padding-left: 18px; font-size: 12.5px; color: #bac2de; line-height: 1.5; }
+.list b { color: #cdd6f4; margin-right: 4px; }
+.more { margin-top: 6px; font-size: 12px; color: #9399b2; }
+.more summary { cursor: pointer; }
+.sectionTitle { font-size: 12px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: #9399b2; margin: 0 0 8px; }
+.moments { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.moment { background: #181825; border: 1px solid #313244; border-radius: 8px; padding: 10px 12px; }
+.momentHead { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.rank { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #11111b; background: #45475a; }
+.rank1 { background: #fab387; }
+.rank2 { background: #f9e2af; }
+.round { font-weight: 700; color: #cdd6f4; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
+.chip { font-size: 11.5px; padding: 1px 7px; border-radius: 10px; background: #313244; color: #bac2de; }
+.k { font-size: 10.5px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: #6c7086; margin-top: 6px; }

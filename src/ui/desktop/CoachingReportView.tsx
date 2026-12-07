@@ -7,6 +7,7 @@ import { GamePlanSummary } from './GamePlanSummary';
 import { GameStoryView } from './GameStoryView';
 import { FightsView } from './FightsView';
 import { DecisionWindowsView } from './DecisionWindowsView';
+import { VerdictView } from './VerdictView';
 import { LobbyView } from './LobbyView';
 import { StyleView } from './StyleView';
 import { EmptyState } from './EmptyState';
@@ -112,6 +113,7 @@ export function CoachingReportView({ report, history, onSelectMatch, activeMatch
                   {report.capture_notes.map((line, i) => <li key={i}>{line}</li>)}
                 </ul>
               )}
+              {report.verdict && <VerdictView verdict={report.verdict} windows={report.decisions} />}
               <p className={styles.tldr}>{report.tldr}</p>
               {report.priority_fix && (
                 <div className={styles.priorityFix}>

@@ -18,6 +18,7 @@ import { traceGame } from './rule-network';
 import { readFights } from './fights';
 import { readLobby } from './lobby-map';
 import { readDecisionWindows } from './decision-windows';
+import { buildVerdict } from './verdict';
 
 // Maximum decision points (resolved + pending combined) before truncating.
 const MAX_POINTS = 20;
@@ -102,6 +103,7 @@ export function buildBrief(
 
   const notes = captureNotes(match, meta);
   const lobby = readLobby(match, meta);
+  const windows = readDecisionWindows(match, meta, undefined, lobby);
 
   // A letter needs two things: this match recorded enough to judge the
   // category, and the category's letter has been shown to track results at all.
@@ -128,7 +130,8 @@ export function buildBrief(
     gameStory:       traceGame(match, allPoints, meta),
     fights:          readFights(match, meta).map(({ ownShares: _shares, ...row }) => row),
     ...(lobby ? { lobby } : {}),
-    decisions:       readDecisionWindows(match, meta, undefined, lobby),
+    decisions:       windows,
+    verdict:         buildVerdict(match, meta, allPoints, windows),
     ...(style ? { style } : {}),
     // Graded from the FULL point list (pre-truncation, always-on rules
     // included) and normalized by round count — see src/coach/scoring.ts.

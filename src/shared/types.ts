@@ -489,6 +489,9 @@ export interface CoachingReport {
   // The whole spot at each planning round (src/coach/decision-windows.ts).
   // Absent on older reports.
   decisions?: DecisionWindow[];
+  // Shops vs decisions, and the windows that mattered (src/coach/verdict.ts).
+  // Absent on older reports.
+  verdict?: GameVerdict;
   // The player's usual game and where this one differed
   // (src/coach/style-context.ts). Absent below five recorded matches.
   style?: StyleRead;
@@ -698,6 +701,7 @@ export interface MatchBrief {
   fights?: FightRow[];
   lobby?: LobbyRead;
   decisions?: DecisionWindow[];
+  verdict?: GameVerdict;
   style?: StyleRead;
   // Grades computed from the full, pre-truncation decision-point list (see
   // rule-engine.ts) — deliberately independent of what made it into
@@ -1047,6 +1051,31 @@ export interface MetaUnits {
   source: string;
   boards: number;
   units: Record<string, { appearances: number; itemized: number; topFour?: number }>;
+}
+
+// The game verdict (src/coach/verdict.ts, product plan LUCK-005 / RPT-001):
+// shops and decisions side by side, plus the windows that mattered most.
+export interface VerdictDecision {
+  round: string;
+  kind: 'roll-vs-level' | 'rule';
+  text: string;
+  // Shown as an observation, not counted, until newer games confirm it.
+  exploratory?: boolean;
+}
+
+export interface KeyWindow {
+  round: string;          // a decision window's round (2-1, 3-2, 4-1, 4-2, 5-1 or the knockout round)
+  title: string;
+  hpLost: number;         // HP lost from entering this window to three rounds later
+  decisions: number;      // counted decisions between this window and the next
+}
+
+export interface GameVerdict {
+  shops: { shops: number; shown: number; expected: number; expectedLow: number; read: 'below' | 'about' | 'above' | 'not-enough' };
+  decisions: VerdictDecision[];
+  shopsLine: string;
+  decisionsLine: string;
+  keyWindows: KeyWindow[];
 }
 
 // data/sets/set{N}/shop.json — see src/coach/shop-odds.ts.

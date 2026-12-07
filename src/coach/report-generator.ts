@@ -39,6 +39,7 @@ export async function generateCoachingReport(brief: MatchBrief): Promise<Coachin
     ...(brief.fights?.length ? { fights: brief.fights } : {}),
     ...(brief.lobby ? { lobby: brief.lobby } : {}),
     ...(brief.decisions?.length ? { decisions: brief.decisions } : {}),
+    ...(brief.verdict ? { verdict: brief.verdict } : {}),
     ...(brief.style ? { style: brief.style } : {}),
   };
 }

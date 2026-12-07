@@ -1046,6 +1046,15 @@ export interface MetaUnits {
   units: Record<string, { appearances: number; itemized: number; topFour?: number }>;
 }
 
+// data/sets/set{N}/shop.json — see src/coach/shop-odds.ts.
+export interface ShopData {
+  odds: Record<string, number[]>;                 // level -> percent per cost 1..5
+  copiesPerChampion?: Record<string, number>;     // cost -> copies of each champion
+  unlockablesInPoolBeforeUnlock?: boolean;
+  xpToNextLevel?: Record<string, number>;
+  verified?: { odds?: boolean; copiesPerChampion?: boolean };
+}
+
 export interface MetaData {
   carryBis: Record<string, CarryBisEntry>;
   traitBreakpoints: TraitBreakpoint[];
@@ -1075,6 +1084,9 @@ export interface MetaData {
   augmentModifiers: AugmentModifiers;
   // Curated comp archetypes for this set (data/sets/set{N}/comps.json).
   comps: CompArchetype[];
+  // Shop odds and pool sizes (data/sets/set{N}/shop.json). Optional: a set
+  // without the file falls back to the Set 17/18 odds table.
+  shop?: ShopData;
   // augment id -> local champion id, for augments.json's 'units' bucket
   // entries where the granted champion could be resolved from real Data
   // Dragon augment description text (data/sets/set{N}/augment-unit-grants.json,

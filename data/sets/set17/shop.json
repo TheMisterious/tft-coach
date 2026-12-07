@@ -1,0 +1,86 @@
+{
+  "_comment": "Shop odds (percent per shop slot, costs 1-5) by player level, and copies of each champion in the shared pool. Odds: the table src/coach/checkers/rolling.ts carried since Set 17 (lolchess.gg reroll guide). Copies: the standard per-cost pool sizes, NOT verified for Set 17 specifically.",
+  "verified": {
+    "odds": true,
+    "copiesPerChampion": false
+  },
+  "odds": {
+    "1": [
+      100,
+      0,
+      0,
+      0,
+      0
+    ],
+    "2": [
+      100,
+      0,
+      0,
+      0,
+      0
+    ],
+    "3": [
+      75,
+      25,
+      0,
+      0,
+      0
+    ],
+    "4": [
+      55,
+      30,
+      15,
+      0,
+      0
+    ],
+    "5": [
+      45,
+      33,
+      20,
+      2,
+      0
+    ],
+    "6": [
+      30,
+      40,
+      25,
+      5,
+      0
+    ],
+    "7": [
+      19,
+      30,
+      40,
+      10,
+      1
+    ],
+    "8": [
+      15,
+      20,
+      32,
+      30,
+      3
+    ],
+    "9": [
+      10,
+      17,
+      25,
+      33,
+      15
+    ],
+    "10": [
+      5,
+      10,
+      20,
+      40,
+      25
+    ]
+  },
+  "copiesPerChampion": {
+    "1": 30,
+    "2": 25,
+    "3": 18,
+    "4": 10,
+    "5": 9
+  }
+}

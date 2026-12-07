@@ -18,21 +18,11 @@ import type { MatchSnapshot, DecisionPoint, RoundSnapshot, MetaData, MatchContex
 import { NEUTRAL_CONTEXT, computeActiveComp, computeCarryDamage } from '../match-context';
 import { pivotContextClause } from '../plan-builder';
 import { identifyCarry, boardUnits } from '../../ledger/merge';
+import { shopOdds } from '../shop-odds';
 
-// Shop odds indexed by [carry_cost - 1][level - 1] (levels 1-10, costs 1-5).
-// Source: lolchess.gg/guide/reroll, Set 17.
-const SHOP_ODDS: number[][] = [
-  [100,100, 75, 55, 45, 30, 19, 15, 10,  5], // 1-cost
-  [  0,  0, 25, 30, 33, 40, 30, 20, 17, 10], // 2-cost
-  [  0,  0,  0, 15, 20, 25, 40, 32, 25, 20], // 3-cost
-  [  0,  0,  0,  0,  2,  5, 10, 30, 33, 40], // 4-cost
-  [  0,  0,  0,  0,  0,  0,  1,  3, 15, 25], // 5-cost
-];
-
-function oddsAt(level: number, cost: number): number {
-  const costIdx  = Math.min(Math.max(cost - 1, 0), 4);
-  const levelIdx = Math.min(Math.max(level - 1, 0), 9);
-  return SHOP_ODDS[costIdx][levelIdx];
+// Shop odds come from the set's data (src/coach/shop-odds.ts, FND-004).
+function oddsAt(level: number, cost: number, meta?: MetaData): number {
+  return shopOdds(level, Math.min(Math.max(cost, 1), 5), meta);
 }
 
 // Infer most likely carry cost, using meta for both role-aware carry
@@ -83,13 +73,13 @@ function checkOverRollBadOdds(match: MatchSnapshot, meta: MetaData, context: Mat
     const goldRolled = round.rollsSpent * 2;
     if (goldRolled <= 15) continue;
     const cost  = inferCarryCost(round, meta, activeComp, carryDamage);
-    const odds  = oddsAt(round.level, cost);
+    const odds  = oddsAt(round.level, cost, meta);
     if (odds > 10) continue;
 
     // Find the level where odds would cross 15% for this cost.
     let targetLevel = round.level;
     for (let lv = round.level + 1; lv <= 10; lv++) {
-      if (oddsAt(lv, cost) >= 15) { targetLevel = lv; break; }
+      if (oddsAt(lv, cost, meta) >= 15) { targetLevel = lv; break; }
     }
 
     points.push({
@@ -98,9 +88,9 @@ function checkOverRollBadOdds(match: MatchSnapshot, meta: MetaData, context: Mat
       category: 'rolling',
       severity: 'critical',
       observed: `Spent ${goldRolled}g rolling at level ${round.level} for ${cost}-cost units (${odds}% odds per slot)`,
-      recommended: `Unless you were rerolling this cost on purpose, leveling to ${targetLevel} before rolling is the usual line — odds rise to ${oddsAt(targetLevel, cost)}% per slot`,
+      recommended: `Unless you were rerolling this cost on purpose, leveling to ${targetLevel} before rolling is the usual line — odds rise to ${oddsAt(targetLevel, cost, meta)}% per slot`,
       reasonMetrics: { goldRolled, level: round.level, cost, odds, targetLevel },
-      coaching_text: `You spent ${goldRolled}g rolling at level ${round.level}, but ${cost}-cost units only appear ${odds}% of the time per shop slot at that level. At those odds ${goldRolled / 2} rolls show roughly ${(5 * odds / 100 * (goldRolled / 2)).toFixed(1)} of them. Leveling to ${targetLevel} first gives ${oddsAt(targetLevel, cost)}% per slot, so the usual line levels before rolling for this cost, unless the rolls were really for cheaper units.` + pivotContextClause(context.plan, round.label),
+      coaching_text: `You spent ${goldRolled}g rolling at level ${round.level}, but ${cost}-cost units only appear ${odds}% of the time per shop slot at that level. At those odds ${goldRolled / 2} rolls show roughly ${(5 * odds / 100 * (goldRolled / 2)).toFixed(1)} of them. Leveling to ${targetLevel} first gives ${oddsAt(targetLevel, cost, meta)}% per slot, so the usual line levels before rolling for this cost, unless the rolls were really for cheaper units.` + pivotContextClause(context.plan, round.label),
     });
   }
   return points;

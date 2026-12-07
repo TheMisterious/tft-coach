@@ -1,0 +1,125 @@
+{
+  "_comment": "Shop odds and pool sizes for Set 19 (patch 19.1), read 2026-12-07. Levels 1-6 and 8-10 agree across tftflow.com and tftanalytics.com. Level 7 is disputed: tftflow (\"Last updated: Patch 19.1\") gives 16/30/43/10/1, tftanalytics gives the Set 18 row 19/30/40/10/1 but cites 18.6 data; Riot 19.1 notes have no odds section. tftflow is used. Level 11 is tftflow only. Copies agree across tftflow, tftanalytics and tftacademy. Unlockable champions (Set 19 mechanic) are only in a player's shop after that player unlocks them, show in the rightmost slot, and lose shop weight down to 20% while unowned (Riot 19.1 notes); the four 7-cost units are all unlockable with 9 copies each.",
+  "_sources": {
+    "odds": "https://tftflow.com/tables/set19/shop-odds-pool-size-xp-table",
+    "odds_crosscheck": "https://tftanalytics.com/en/tools/roll-odds",
+    "copies": "https://tftacademy.com/tools/tables/champion-pool-size",
+    "unlock_rules": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1"
+  },
+  "verified": {
+    "odds": false,
+    "copiesPerChampion": true
+  },
+  "disputed": {
+    "odds": {
+      "7": {
+        "alternative": [
+          19,
+          30,
+          40,
+          10,
+          1
+        ]
+      }
+    }
+  },
+  "odds": {
+    "1": [
+      100,
+      0,
+      0,
+      0,
+      0
+    ],
+    "2": [
+      100,
+      0,
+      0,
+      0,
+      0
+    ],
+    "3": [
+      75,
+      25,
+      0,
+      0,
+      0
+    ],
+    "4": [
+      55,
+      30,
+      15,
+      0,
+      0
+    ],
+    "5": [
+      45,
+      33,
+      20,
+      2,
+      0
+    ],
+    "6": [
+      30,
+      40,
+      25,
+      5,
+      0
+    ],
+    "7": [
+      16,
+      30,
+      43,
+      10,
+      1
+    ],
+    "8": [
+      15,
+      20,
+      32,
+      30,
+      3
+    ],
+    "9": [
+      10,
+      17,
+      25,
+      33,
+      15
+    ],
+    "10": [
+      5,
+      10,
+      20,
+      40,
+      25
+    ],
+    "11": [
+      1,
+      2,
+      12,
+      50,
+      35
+    ]
+  },
+  "copiesPerChampion": {
+    "1": 30,
+    "2": 25,
+    "3": 18,
+    "4": 10,
+    "5": 9,
+    "7": 9
+  },
+  "unlockablesInPoolBeforeUnlock": false,
+  "xpToNextLevel": {
+    "1": 2,
+    "2": 2,
+    "3": 6,
+    "4": 10,
+    "5": 20,
+    "6": 36,
+    "7": 60,
+    "8": 68,
+    "9": 68
+  }
+}

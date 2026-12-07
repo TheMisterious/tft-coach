@@ -59,14 +59,18 @@ function copiesOn(board: BoardState | undefined, meta: MetaData, into: Map<strin
   }
 }
 
-/** Distinct champions of each cost that can appear in a shop (alias forms and, where the set says so, unlockables left out). */
-export function championsPerCost(meta: MetaData): Record<number, number> {
+/**
+ * Distinct champions of each cost that can appear in a shop: alias forms left
+ * out, and, where the set says locked units are out of the pool, unlockables
+ * left out unless they are in `unlocked` (unlocked for this player).
+ */
+export function championsPerCost(meta: MetaData, unlocked?: Set<string>): Record<number, number> {
   const aliases = new Set(Object.keys(meta.championAliases ?? {}));
   const unlockOutOfPool = meta.shop?.unlockablesInPoolBeforeUnlock === false;
   const out: Record<number, number> = {};
   for (const [id, c] of Object.entries(meta.champions ?? {})) {
     if (aliases.has(id)) continue;
-    if (unlockOutOfPool && (c as { unlock?: boolean }).unlock) continue;
+    if (unlockOutOfPool && (c as { unlock?: boolean }).unlock && !unlocked?.has(id)) continue;
     const cost = costOf(id, meta);
     if (cost) out[cost] = (out[cost] ?? 0) + 1;
   }
@@ -104,12 +108,21 @@ export function targetsFor(round: RoundSnapshot, meta: MetaData): string[] {
 }
 
 export function readShopLuck(match: MatchSnapshot, meta: MetaData): ShopLuck {
-  const perCost = championsPerCost(meta);
+  // Unlockables join your pool once they unlock for you: from the round they
+  // first show in your shop, board or bench (src/coach/unlocks.ts).
+  const unlocked = new Set<string>();
+  let perCost = championsPerCost(meta, unlocked);
   const lastSeen = new Map<string, BoardState>(); // opponent -> last board seen in a fight
   const rounds: ShopLuckRound[] = [];
 
   let previous: RoundSnapshot | undefined;
   for (const r of match.rounds) {
+    const before = unlocked.size;
+    for (const id of [...(r.shopsSeen ?? []).flat(), ...boardUnits(r.board ?? {}).map(u => u.name), ...boardUnits(r.bench ?? {}).map(u => u.name)]) {
+      const b = id ? baseId(id, meta) : '';
+      if (b && (meta.champions?.[b] as { unlock?: boolean } | undefined)?.unlock) unlocked.add(b);
+    }
+    if (unlocked.size !== before) perCost = championsPerCost(meta, unlocked);
     const own = new Map<string, number>();
     copiesOn(r.board, meta, own);
     copiesOn(r.bench, meta, own);

@@ -13,6 +13,69 @@
     }
   },
   "overrides": [],
-  "nodes": [],
-  "edges": []
+  "nodes": [
+    {
+      "id": "M.UNLOCKABLES",
+      "kind": "mechanic",
+      "domain": "set",
+      "basis": "riot",
+      "name": "Unlockable champions (Set 19)",
+      "statement": "A locked unit stays out of your shops until you finish its quest, then shows in the rightmost slot on the next roll. While you hold no copy its shop odds fall step by step to 20% of normal; buying one restores them. Players who unlocked it share one pool. A 4- or 5-cost unlock shows less once you hold 3 copies, until four players have it unlocked.",
+      "sources": [
+        "riot-19-1"
+      ]
+    },
+    {
+      "id": "P.KEEP_A_COPY_OF_AN_UNLOCK",
+      "kind": "principle",
+      "domain": "rolling",
+      "basis": "riot",
+      "name": "Keep a copy of an unlock you might play",
+      "statement": "An unlocked unit with no copy on your board or bench shows less every round you skip it.",
+      "advice": "Buy the first copy of an unlock you might play and keep it on the bench.",
+      "unless": "the bench slot or the gold decides this round",
+      "sources": [
+        "riot-19-1"
+      ],
+      "engineRules": [
+        "UNLOCK_001"
+      ]
+    },
+    {
+      "id": "P.RARE_UNLOCK_THREE_STAR",
+      "kind": "principle",
+      "domain": "rolling",
+      "basis": "riot",
+      "name": "A rarely unlocked 4/5-cost is a poor 3-star roll",
+      "statement": "With 3 copies held and fewer than four players unlocked, a 4- or 5-cost unlock shows less than its cost tier.",
+      "advice": "Spend that gold on a level or other upgrades instead of rolling for the 3-star.",
+      "unless": "the 3-star alone wins the game",
+      "sources": [
+        "riot-19-1"
+      ],
+      "engineRules": [
+        "UNLOCK_002"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "P.KEEP_A_COPY_OF_AN_UNLOCK",
+      "to": "M.UNLOCKABLES",
+      "type": "rests_on",
+      "why": "The decay applies only while you hold no copy."
+    },
+    {
+      "from": "P.RARE_UNLOCK_THREE_STAR",
+      "to": "M.UNLOCKABLES",
+      "type": "rests_on",
+      "why": "The reduction applies after 3 copies while few players have it unlocked."
+    }
+  ],
+  "sources": {
+    "riot-19-1": {
+      "title": "Riot: Teamfight Tactics patch 19.1 notes (Unlockable Champions Core Rules)",
+      "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1"
+    }
+  }
 }

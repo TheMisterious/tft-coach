@@ -29,6 +29,7 @@ import { attachContributingDecisions } from './decision-trace';
 import type { MatchHistoryEntry } from './history-context';
 import { observedCategories }    from './coverage';
 import { boardUnits }            from '../ledger/merge';
+import { checkUnlocks } from './checkers/unlocks';
 
 function stageOf(label: string): number {
   return Number(label.split('-')[0]) || 0;
@@ -114,6 +115,7 @@ export function extractDecisionPoints(
     ['shop',       () => checkShop(match, meta)],
     ['scouting',   () => checkScouting(match, meta)],
     ['offers',     () => checkOffers(match, meta, context)],
+    ['unlocks',    () => checkUnlocks(match, meta)],
   ];
 
   const runnable = meta.setDataMissing

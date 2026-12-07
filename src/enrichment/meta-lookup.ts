@@ -2,7 +2,7 @@
 // All strategic knowledge lives in those JSON files — swapping sets requires
 // only creating a new folder, never changing TypeScript code.
 
-import type { AugmentEffect, LedgerEntry, MetaData, ShopData, MetaUnits, CarryBisEntry, TraitBreakpoint, EconBenchmark, ChampionMeta, AugmentModifiers, AugmentItemOverride, AugmentFrontlineExemption, CompArchetype, ItemData } from '../shared/types';
+import type { AugmentEffect, LedgerEntry, MetaData, ShopData, UnlockData, MetaUnits, CarryBisEntry, TraitBreakpoint, EconBenchmark, ChampionMeta, AugmentModifiers, AugmentItemOverride, AugmentFrontlineExemption, CompArchetype, ItemData } from '../shared/types';
 import { loadAggregateMetaTable } from '../persistence/meta-cache';
 import { setIdFromChampionId, UNKNOWN_SET_ID } from '../shared/set-id';
 
@@ -72,7 +72,7 @@ async function hasSetData(setId: string): Promise<boolean> {
 async function loadMetaFiles(setId: string): Promise<MetaData> {
   const base = `/data/sets/${setId}`;
   console.log('[meta] loading set data from:', base);
-  const [carryBis, traitBreakpoints, econBenchmarks, champions, championAliasesRaw, items, itemData, itemAliases, augments, augmentNames, augmentModifiersRaw, comps, augmentUnitGrants, augmentEffects, riotMetaSource, shop] = await Promise.all([
+  const [carryBis, traitBreakpoints, econBenchmarks, champions, championAliasesRaw, items, itemData, itemAliases, augments, augmentNames, augmentModifiersRaw, comps, augmentUnitGrants, augmentEffects, riotMetaSource, shop, unlocks] = await Promise.all([
     fetchJson<Record<string, CarryBisEntry>>(`${base}/carry-bis.json`, {}),
     fetchJson<TraitBreakpoint[]>(`${base}/trait-breakpoints.json`, []),
     fetchJson<EconBenchmark[]>(`${base}/econ-benchmarks.json`, []),
@@ -89,6 +89,7 @@ async function loadMetaFiles(setId: string): Promise<MetaData> {
     fetchJson<Record<string, AugmentEffect>>(`${base}/augment-effects.json`, {}),
     fetchJson<RiotMetaSource | null>(`${base}/riot-meta.source.json`, null),
     fetchJson<ShopData | null>(`${base}/shop.json`, null),
+    fetchJson<UnlockData | null>(`${base}/unlocks.json`, null),
   ]);
   const metaUnits = toMetaUnits(riotMetaSource);
   const championAliases = withChampionForms(champions, championAliasesRaw);
@@ -102,7 +103,7 @@ async function loadMetaFiles(setId: string): Promise<MetaData> {
   // missing localStorage global, same as every other persistence accessor).
   const metaTierTable = loadAggregateMetaTable();
   console.log(`[meta] loaded — champions:${Object.keys(champions ?? {}).length} carryBis:${Object.keys(carryBis ?? {}).length} traits:${(traitBreakpoints as unknown[])?.length ?? 0} econBenchmarks:${(econBenchmarks as unknown[])?.length ?? 0} items:${Object.keys(items ?? {}).length} itemData:${Object.keys(itemData ?? {}).length} augments:${Object.keys(augments ?? {}).length} augmentNames:${Object.keys(augmentNames ?? {}).length} augmentModifiers:${Object.keys(augmentModifiers.itemBisOverrides).length} comps:${comps?.length ?? 0} augmentUnitGrants:${Object.keys(augmentUnitGrants ?? {}).length} augmentEffects:${Object.keys(augmentEffects ?? {}).length} metaTierTable:${metaTierTable ? metaTierTable.matchSampleCount : 'none'}`);
-  return { carryBis, traitBreakpoints, econBenchmarks, champions, ...(championAliases ? { championAliases } : {}), items, itemData, itemAliases, augments, augmentNames, augmentModifiers, comps, augmentUnitGrants, augmentEffects, metaTierTable, ...(metaUnits ? { metaUnits } : {}), ...(shop?.odds ? { shop } : {}) };
+  return { carryBis, traitBreakpoints, econBenchmarks, champions, ...(championAliases ? { championAliases } : {}), items, itemData, itemAliases, augments, augmentNames, augmentModifiers, comps, augmentUnitGrants, augmentEffects, metaTierTable, ...(metaUnits ? { metaUnits } : {}), ...(shop?.odds ? { shop } : {}), ...(unlocks ? { unlocks } : {}) };
 }
 
 // Copies each champion's entry under the ids of its alternate forms, so every

@@ -14,6 +14,7 @@ import { boardUnits } from '../ledger/merge';
 import { getRuleEvidence, getRuleMeta } from './rules-loader';
 import { getChampionName } from '../enrichment/meta-lookup';
 import { readDamageMix, damageMixLine } from './damage-mix';
+import { readUnlocks } from './unlocks';
 
 // XP to the next level when a set's shop.json has no table: Riot's values up
 // to 7->8 (56 before patch 19.1). Above that the check is skipped.
@@ -102,7 +103,8 @@ export function buildVerdict(match: MatchSnapshot, meta: MetaData, points: Decis
     ? 'Decisions: no audited warning sign this game.'
     : `Decisions: ${n} audited warning sign${n === 1 ? '' : 's'}, first at ${counted[0].round}. The moments below show what you had and did there.`;
   const mix = readDamageMix(match);
-  return { shops: { ...luck.core, read: luck.read }, decisions, shopsLine: shopsLine({ ...luck.core, read: luck.read }), decisionsLine, keyWindows: rankWindows(match, windows, counted), ...(mix ? { damageMix: mix, damageMixLine: damageMixLine(mix) } : {}) };
+  const unlocks = readUnlocks(match, meta).map(u => ({ id: u.id, name: getChampionName(u.id, meta), round: u.firstSeen, ...(meta.unlocks?.units?.[u.id]?.condition ? { condition: meta.unlocks.units[u.id].condition } : {}) }));
+  return { shops: { ...luck.core, read: luck.read }, decisions, shopsLine: shopsLine({ ...luck.core, read: luck.read }), decisionsLine, keyWindows: rankWindows(match, windows, counted), ...(mix ? { damageMix: mix, damageMixLine: damageMixLine(mix) } : {}), ...(unlocks.length ? { unlocks } : {}) };
 }
 
 function key(label: string): number {

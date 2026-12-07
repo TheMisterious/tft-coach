@@ -2005,6 +2005,22 @@
       "placementDelta": null,
       "matches": 84,
       "matchesFired": 0
+    },
+    "UNLOCK_001": {
+      "verdict": "never-fired",
+      "status": "exploratory",
+      "placementDelta": null,
+      "matches": 84,
+      "matchesFired": 0,
+      "candidateSince": "2026-12-07"
+    },
+    "UNLOCK_002": {
+      "verdict": "never-fired",
+      "status": "exploratory",
+      "placementDelta": null,
+      "matches": 84,
+      "matchesFired": 0,
+      "candidateSince": "2026-12-07"
     }
   },
   "categoryGrades": {

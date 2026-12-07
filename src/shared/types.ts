@@ -1086,6 +1086,21 @@ export interface GameVerdict {
   keyWindows: KeyWindow[];
   damageMix?: DamageMix;
   damageMixLine?: string;
+  // Unlockables that showed up for you, with the round (unlock sets only).
+  unlocks?: Array<{ id: string; name: string; round: string; condition?: string }>;
+}
+
+// data/sets/set{N}/unlocks.json — see src/coach/unlocks.ts.
+export interface UnlockRules {
+  unownedDecayFloor: number;        // share of normal shop odds an unowned unlocked unit falls to
+  reducedAfterCopiesHeld: number;   // 4-/5-cost odds drop once you hold this many copies...
+  reducedForCosts: number[];
+  reductionEndsAtUnlockers: number; // ...until this many players have it unlocked
+}
+
+export interface UnlockData {
+  rules?: Partial<UnlockRules>;
+  units?: Record<string, { name: string; cost: number; condition: string; source: string }>;
 }
 
 // data/sets/set{N}/shop.json — see src/coach/shop-odds.ts.
@@ -1129,6 +1144,8 @@ export interface MetaData {
   // Shop odds and pool sizes (data/sets/set{N}/shop.json). Optional: a set
   // without the file falls back to the Set 17/18 odds table.
   shop?: ShopData;
+  // Unlockable champions' rules and conditions (data/sets/set{N}/unlocks.json).
+  unlocks?: UnlockData;
   // augment id -> local champion id, for augments.json's 'units' bucket
   // entries where the granted champion could be resolved from real Data
   // Dragon augment description text (data/sets/set{N}/augment-unit-grants.json,

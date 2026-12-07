@@ -231,6 +231,32 @@
       "severity": "minor",
       "confidence": "medium",
       "patch_sensitivity": "medium"
+    },
+    {
+      "unique_id": "UNLOCK_001",
+      "human_readable_name": "Unlocked Unit Left Unowned, Then Wanted",
+      "category": "rolling",
+      "subcategory": "unlockables",
+      "short_summary": "An unlockable first showed in the player's shop at round A (its unlock); the player ended 2+ player rounds after A holding no copy, then held it later. Riot lowers an unowned unlocked unit's shop odds (to 20% of normal) until a copy is bought.",
+      "source_tier": "candidate",
+      "severity": "low",
+      "confidence": "low",
+      "patch_sensitivity": "high",
+      "status": "candidate",
+      "defined_on": "2026-12-07"
+    },
+    {
+      "unique_id": "UNLOCK_002",
+      "human_readable_name": "Rolling for a 3-Star of a Rarely Unlocked 4/5-Cost",
+      "category": "rolling",
+      "subcategory": "unlockables",
+      "short_summary": "Entering a stage 3+ round the player held 3-8 copies of a 4- or 5-cost unlockable, rolled 10+ times that round, and fewer than 4 players (the player included) were seen with it. Riot reduces its shop odds in exactly that case.",
+      "source_tier": "candidate",
+      "severity": "medium",
+      "confidence": "low",
+      "patch_sensitivity": "high",
+      "status": "candidate",
+      "defined_on": "2026-12-07"
     }
   ]
 }

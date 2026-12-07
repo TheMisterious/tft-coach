@@ -1,0 +1,397 @@
+{
+  "_comment": "Set 19 unlockable champions. \"rules\" are Riot's (19.1 notes, \"Unlockable Champions Core Rules\", unchanged since Lore & Legends). Per-unit conditions: source \"riot\" for the three Riot named in its Set 19 overview, \"senseos-pbe\" for the rest (PBE data of 2026-11-19/20, page updated 2026-12-05; may differ on live). Read 2026-12-07. Used by src/coach/unlocks.ts; conditions are shown as text, never checked against a recording yet.",
+  "_sources": {
+    "riot-19-1": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1",
+    "riot-overview": "https://teamfighttactics.leagueoflegends.com/en-us/news/media/tft-set-19-prismatic-tour-overview/",
+    "senseos-pbe": "https://senseos.gg/guides/tft/set-19-unlocks/"
+  },
+  "rules": {
+    "lockedUntilQuestDone": true,
+    "firstAppearance": "rightmost shop slot on the next roll after the quest is done",
+    "unownedDecayFloor": 0.2,
+    "unownedDecayResetBy": "buying a copy from the shop",
+    "sharedPoolAmongUnlockers": true,
+    "soldCopiesReturnToPool": true,
+    "reducedAfterCopiesHeld": 3,
+    "reducedForCosts": [
+      4,
+      5
+    ],
+    "reductionEndsAtUnlockers": 4
+  },
+  "units": {
+    "DA_Kobuko19": {
+      "name": "Kobuko",
+      "cost": 1,
+      "condition": "A 2-star Ziggs holding an item",
+      "structured": {
+        "type": "unit_star_item",
+        "unit": "Ziggs",
+        "stars": 2,
+        "item": true
+      },
+      "source": "senseos-pbe"
+    },
+    "DA_Ashe19": {
+      "name": "Ashe",
+      "cost": 2,
+      "condition": "A Beach Pop champion holding 2 items",
+      "structured": {
+        "type": "items_on_trait_unit",
+        "traits": [
+          "Beach Pop"
+        ],
+        "items": 2
+      },
+      "source": "senseos-pbe"
+    },
+    "DA_Lulu19": {
+      "name": "Lulu",
+      "cost": 2,
+      "condition": "Hyperpop active and Hyperpop champions cast 10 abilities",
+      "structured": {
+        "type": "trait_ability_casts",
+        "trait": "Hyperpop",
+        "casts": 10
+      },
+      "source": "senseos-pbe"
+    },
+    "DA_Samira19": {
+      "name": "Samira",
+      "cost": 2,
+      "condition": "A Classical, Renegade or Trickshot champion holding 2 items",
+      "structured": {
+        "type": "items_on_trait_unit",
+        "traits": [
+          "Classical",
+          "Renegade",
+          "Trickshot"
+        ],
+        "items": 2
+      },
+      "source": "senseos-pbe"
+    },
+    "DA_Seraphine19_Indie": {
+      "name": "Seraphine",
+      "cost": 2,
+      "condition": "4 shop refreshes before the stage 2 carousel",
+      "structured": {
+        "type": "rolls_before",
+        "rolls": 4,
+        "before": "2-4"
+      },
+      "source": "senseos-pbe"
+    },
+    "DA_Tristana19": {
+      "name": "Tristana",
+      "cost": 2,
+      "condition": "Hyperpop active and 5 kills",
+      "structured": {
+        "type": "trait_kills",
+        "trait": "Hyperpop",
+        "kills": 5
+      },
+      "source": "senseos-pbe"
+    },
+    "DA_Evelynn19": {
+      "name": "Evelynn",
+      "cost": 3,
+      "condition": "3 different K/DA or Renegade champions",
+      "structured": {
+        "type": "distinct_trait_units",
+        "traits": [
+          "K/DA",
+          "Renegade"
+        ],
+        "count": 3
+      },
+      "source": "senseos-pbe"
+    },
+    "DA_Tibbers19": {
+      "name": "Tibbers",
+      "cost": 3,
+      "condition": "A 2-star Annie holding an item",
+      "structured": {
+        "type": "unit_star_item",
+        "unit": "Annie",
+        "stars": 2,
+        "item": true
+      },
+      "source": "riot-19-1"
+    },
+    "DA_Alistar19": {
+      "name": "Alistar",
+      "cost": 4,
+      "condition": "Give a Chain Vest to a Caster or Marksman, at level 7",
+      "structured": {
+        "type": "free_text",
+        "minLevel": 7
+      },
+      "source": "senseos-pbe"
+    },
+    "DA_Alune19": {
+      "name": "Alune",
+      "cost": 4,
+      "condition": "4 different Heartsteel or Prodigy champions, at level 7",
+      "structured": {
+        "type": "distinct_trait_units",
+        "traits": [
+          "Heartsteel",
+          "Prodigy"
+        ],
+        "count": 4,
+        "minLevel": 7
+      },
+      "source": "senseos-pbe"
+    },
+    "DA_Jinx19": {
+      "name": "Jinx",
+      "cost": 4,
+      "condition": "An Ionic Spark or Hitmaker champion holding 3 items, at level 7",
+      "structured": {
+        "type": "items_on_trait_unit",
+        "traits": [
+          "Ionic Spark",
+          "Hitmaker"
+        ],
+        "items": 3,
+        "minLevel": 7
+      },
+      "source": "senseos-pbe"
+    },
+    "DA_Kayle19": {
+      "name": "Kayle",
+      "cost": 4,
+      "condition": "4 different Pentakill or Swiftstriker champions, at level 7",
+      "structured": {
+        "type": "distinct_trait_units",
+        "traits": [
+          "Pentakill",
+          "Swiftstriker"
+        ],
+        "count": 4,
+        "minLevel": 7
+      },
+      "source": "senseos-pbe"
+    },
+    "DA_Thresh19": {
+      "name": "Thresh",
+      "cost": 4,
+      "condition": "Classical captivates enemies for 275 seconds in total",
+      "structured": {
+        "type": "free_text"
+      },
+      "source": "senseos-pbe"
+    },
+    "DA_Vayne19": {
+      "name": "Vayne",
+      "cost": 4,
+      "condition": "Rock active for 3 combats, at level 7",
+      "structured": {
+        "type": "trait_active_combats",
+        "trait": "Rock",
+        "combats": 3,
+        "minLevel": 7
+      },
+      "source": "senseos-pbe"
+    },
+    "DA_Wukong19": {
+      "name": "Wukong",
+      "cost": 4,
+      "condition": "Your units deal 25,000 damage while Xayah is on your board",
+      "structured": {
+        "type": "free_text"
+      },
+      "source": "senseos-pbe"
+    },
+    "DA_Yasuo19": {
+      "name": "Yasuo",
+      "cost": 4,
+      "condition": "6 star levels across different True Damage or Slayer champions, at level 7",
+      "structured": {
+        "type": "trait_star_levels",
+        "traits": [
+          "True Damage",
+          "Slayer"
+        ],
+        "starLevels": 6,
+        "minLevel": 7
+      },
+      "source": "senseos-pbe"
+    },
+    "DA_Zac19": {
+      "name": "Zac",
+      "cost": 4,
+      "condition": "5 different Beach Pop or Juggernaut champions, at level 7",
+      "structured": {
+        "type": "distinct_trait_units",
+        "traits": [
+          "Beach Pop",
+          "Juggernaut"
+        ],
+        "count": 5,
+        "minLevel": 7
+      },
+      "source": "senseos-pbe"
+    },
+    "DA_Aphelios19": {
+      "name": "Aphelios",
+      "cost": 5,
+      "condition": "A 2-star Alune or Yone",
+      "structured": {
+        "type": "unit_star",
+        "units": [
+          "Alune",
+          "Yone"
+        ],
+        "stars": 2
+      },
+      "source": "senseos-pbe"
+    },
+    "DA_Gwen19": {
+      "name": "Gwen",
+      "cost": 5,
+      "condition": "Ionic Spark fans cheer 250 times in total",
+      "structured": {
+        "type": "free_text"
+      },
+      "source": "senseos-pbe"
+    },
+    "DA_Janna19": {
+      "name": "Janna",
+      "cost": 5,
+      "condition": "Collect 25 interest gold while Xayah is on your board",
+      "structured": {
+        "type": "free_text"
+      },
+      "source": "senseos-pbe"
+    },
+    "DA_AkaliKDA19": {
+      "name": "K/DA Akali",
+      "cost": 5,
+      "condition": "12 star levels across different K/DA champions (only while True Damage Akali is locked)",
+      "structured": {
+        "type": "trait_star_levels",
+        "traits": [
+          "K/DA"
+        ],
+        "starLevels": 12,
+        "unique": true,
+        "exclusiveWith": "True Damage Akali"
+      },
+      "source": "senseos-pbe"
+    },
+    "DA_LeeSin19": {
+      "name": "Lee Sin",
+      "cost": 5,
+      "condition": "Deal 40 damage to other players while Xayah is on your board",
+      "structured": {
+        "type": "free_text"
+      },
+      "source": "senseos-pbe"
+    },
+    "DA_Mordekaiser19": {
+      "name": "Mordekaiser",
+      "cost": 5,
+      "condition": "10 star levels across different Pentakill champions",
+      "structured": {
+        "type": "trait_star_levels",
+        "traits": [
+          "Pentakill"
+        ],
+        "starLevels": 10,
+        "unique": true
+      },
+      "source": "riot-19-1"
+    },
+    "DA_Pyke19": {
+      "name": "Pyke",
+      "cost": 5,
+      "condition": "Hold 85+ gold at the end of a combat, at level 7",
+      "structured": {
+        "type": "gold_after_combat",
+        "gold": 85,
+        "minLevel": 7
+      },
+      "source": "senseos-pbe"
+    },
+    "DA_Taliyah19": {
+      "name": "Taliyah",
+      "cost": 5,
+      "condition": "At combat start, one champion of each cost on Beach Pop hexes",
+      "structured": {
+        "type": "free_text"
+      },
+      "source": "senseos-pbe"
+    },
+    "DA_Teemo19": {
+      "name": "Teemo",
+      "cost": 5,
+      "condition": "Reach 900 Hyperpop Hype",
+      "structured": {
+        "type": "free_text"
+      },
+      "source": "senseos-pbe"
+    },
+    "DA_Akali_TrueDamage19": {
+      "name": "True Damage Akali",
+      "cost": 5,
+      "condition": "Earn 350 Bling with True Damage (only while K/DA Akali is locked)",
+      "structured": {
+        "type": "free_text",
+        "exclusiveWith": "K/DA Akali"
+      },
+      "source": "senseos-pbe"
+    },
+    "DA_Vladimir19": {
+      "name": "Vladimir",
+      "cost": 5,
+      "condition": "Only one champion in your two front rows, at level 8",
+      "structured": {
+        "type": "free_text",
+        "minLevel": 8
+      },
+      "source": "senseos-pbe"
+    },
+    "DA_BaronNashor19": {
+      "name": "Baron Nashor",
+      "cost": 7,
+      "condition": "Collect all 5 Mystical Instruments with Malzahar and meet his damage requirement",
+      "structured": {
+        "type": "free_text"
+      },
+      "source": "riot-19-1"
+    },
+    "DA_Rakan19": {
+      "name": "Rakan",
+      "cost": 7,
+      "condition": "A 4-win streak and a 3-loss streak at level 8 or higher",
+      "structured": {
+        "type": "free_text",
+        "minLevel": 8
+      },
+      "source": "senseos-pbe"
+    },
+    "DA_Smeech19": {
+      "name": "Smeech",
+      "cost": 7,
+      "condition": "8 non-unique traits active at once, at level 9",
+      "structured": {
+        "type": "active_traits",
+        "count": 8,
+        "minLevel": 9
+      },
+      "source": "senseos-pbe"
+    },
+    "DA_Sona19": {
+      "name": "Sona",
+      "cost": 7,
+      "condition": "Collab units are inspired 15 times in player fights, at level 10",
+      "structured": {
+        "type": "free_text",
+        "minLevel": 10
+      },
+      "source": "senseos-pbe"
+    }
+  }
+}

@@ -77,6 +77,13 @@ export function VerdictView({ verdict, windows = [] }: Props) {
         </div>
       )}
 
+      {verdict.unlocks && verdict.unlocks.length > 0 && (
+        <p className={styles.text}>
+          <b>Unlocked this game:</b>{' '}
+          {verdict.unlocks.map((u, i) => <span key={u.id} title={u.condition}>{i > 0 ? ', ' : ''}{u.name} ({u.round})</span>)}
+        </p>
+      )}
+
       {verdict.keyWindows.length > 0 && (
         <>
           <div className={styles.sectionTitle}>The moments that mattered</div>

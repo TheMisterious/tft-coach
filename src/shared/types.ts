@@ -192,6 +192,9 @@ export interface CaptureCoverage {
   // Rounds that began after the local player was eliminated — GEP keeps
   // streaming the lobby while you spectate. Dropped, never coached.
   spectatorRoundsDropped: number;
+  // Game feeds that failed to register for this match (coachv.gep_features,
+  // written by main.ts since CAP-006). Absent on older ledgers.
+  gepMissing?: string[];
 }
 
 export interface MatchSnapshot {

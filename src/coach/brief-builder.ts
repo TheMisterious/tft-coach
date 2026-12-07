@@ -100,7 +100,7 @@ export function buildBrief(
 
   console.log(`[brief] resolved:${resolvedNotes.length} pending:${pendingPoints.length} finalComp units:${Object.values(match.finalBoard).filter(c => c?.name && c.name !== '0').length}`);
 
-  const notes = captureNotes(match);
+  const notes = captureNotes(match, meta);
   const lobby = readLobby(match, meta);
 
   // A letter needs two things: this match recorded enough to judge the

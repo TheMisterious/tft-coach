@@ -981,8 +981,21 @@ export function reconstructSnapshots(entries: LedgerEntry[]): MatchSnapshot {
       augmentsSeen: augments.length > 0,
       scoutingSeen: sawSpectate,
       spectatorRoundsDropped,
+      ...gepMissingFrom(entries),
     },
   };
+}
+
+// The last coachv.gep_features entry's missing list (CAP-006), if any.
+function gepMissingFrom(entries: LedgerEntry[]): { gepMissing?: string[] } {
+  for (let i = entries.length - 1; i >= 0; i--) {
+    const e = entries[i];
+    if (e.kind === 'info' && e.feature === 'coachv' && e.key === 'gep_features') {
+      const missing = (e.value as { missing?: unknown })?.missing;
+      return Array.isArray(missing) && missing.length > 0 ? { gepMissing: missing.map(String) } : {};
+    }
+  }
+  return {};
 }
 
 function extractFinalPlacement(entries: LedgerEntry[]): { placement: number; source: PlacementSource } {

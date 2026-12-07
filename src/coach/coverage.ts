@@ -16,7 +16,7 @@
 // Snapshots without `capture` (hand-built in tests) count as fully observed,
 // so only the round-reach checks apply to them.
 
-import type { MatchSnapshot, DecisionCategory } from '../shared/types';
+import type { MatchSnapshot, DecisionCategory, MetaData } from '../shared/types';
 import { ALL_CATEGORIES } from './scoring';
 
 function roundKey(label: string): number {
@@ -112,8 +112,16 @@ export function canGradeOverall(match: MatchSnapshot): boolean {
   return !c.missedStart && c.goldSeen && c.healthSeen && c.levelSeen && c.boardSeen;
 }
 
-// What the report says about gaps, in the player's terms.
-export function captureNotes(match: MatchSnapshot): string[] {
+// Plain names for GEP feature ids, for the "feed was down" note.
+const FEED_NAMES: Record<string, string> = {
+  me: 'your gold, HP and level', match_info: 'rounds and fights', roster: 'the lobby', store: 'shops',
+  board: 'boards', bench: 'bench and items', augments: 'augments', game_info: 'match info', gep_internal: 'internal status',
+};
+
+// What the report says about gaps, in the player's terms (product plan
+// CAP-005: say what is missing instead of going quiet). meta adds the gaps in
+// the set's own data, which matter right after a new set launches.
+export function captureNotes(match: MatchSnapshot, meta?: MetaData): string[] {
   const notes: string[] = [];
   const c = match.capture;
 
@@ -128,6 +136,17 @@ export function captureNotes(match: MatchSnapshot): string[] {
   }
   if (c && !c.augmentsSeen) {
     notes.push('The game did not report your augment picks for this match, so augments are not graded.');
+  }
+  if (c?.gepMissing?.length) {
+    const feeds = c.gepMissing.map(f => FEED_NAMES[f] ?? f).join(', ');
+    notes.push(`The game's data feed for ${feeds} was down this match, so anything built on it was skipped.`);
+  }
+  if (meta?.setDataMissing) {
+    notes.push("CoachV doesn't have this set's data yet, so only economy, HP, leveling and streak were checked.");
+  } else if (meta) {
+    const setName = match.setId?.replace(/^set/, 'Set ') ?? 'this set';
+    if ((meta.traitBreakpoints ?? []).length === 0) notes.push(`${setName} trait breakpoints aren't loaded yet, so traits and comps were not checked.`);
+    if (Object.keys(meta.carryBis ?? {}).length === 0) notes.push(`${setName} item builds aren't loaded yet, so item advice is general, not unit by unit.`);
   }
   return notes;
 }

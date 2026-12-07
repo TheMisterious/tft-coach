@@ -1,15 +1,15 @@
 {
   "_meta": {
-    "generated": "2026-11-11",
+    "generated": "2026-12-07",
     "by": "scripts/rule-audit.ts --write — do not hand-edit",
-    "matches": 77,
+    "matches": 84,
     "sets": [
       "set17",
       "set18"
     ],
     "split": {
-      "discovery": 46,
-      "holdout": 31,
+      "discovery": 50,
+      "holdout": 34,
       "holdoutFrom": "2026-07-31"
     },
     "method": "Exploratory association in one player's games, not causation. Per rule: mean placement where it fired at or before a cut round vs matches that reached that round without it firing, 95% bootstrap CI, two-sided permutation test, Benjamini-Hochberg across rules. verdict is the full-data result (predictive = q < 0.1 with a worse finish). status is confirmed only when a rule discovered on the older 60% of matches (by date) shows a worse finish again on the newer 40% (one-sided, corrected); otherwise exploratory. See results/rule-audit/report.md."
@@ -18,16 +18,16 @@
     "AUGMENT_001": {
       "verdict": "unproven",
       "status": "exploratory",
-      "placementDelta": 1.96,
+      "placementDelta": 1.92,
       "ci": [
-        0.09,
-        3.69
+        0.29,
+        3.38
       ],
-      "matches": 74,
-      "matchesFired": 6,
+      "matches": 81,
+      "matchesFired": 7,
       "window": "4-5",
-      "p": 0.047,
-      "q": 0.166,
+      "p": 0.034,
+      "q": 0.144,
       "discovery": {
         "n": 0,
         "delta": null,
@@ -39,38 +39,38 @@
           "state": "HP at the cut round",
           "group": "HP 50+",
           "nFired": 0,
-          "nNot": 34,
+          "nNot": 37,
           "delta": null,
           "ci": null
         },
         {
           "state": "HP at the cut round",
           "group": "HP under 50",
-          "nFired": 6,
-          "nNot": 34,
-          "delta": 1.03,
+          "nFired": 7,
+          "nNot": 37,
+          "delta": 0.95,
           "ci": [
-            -0.9,
-            2.84
+            -0.75,
+            2.53
           ]
         },
         {
           "state": "HP rank in the lobby",
           "group": "top half",
           "nFired": 0,
-          "nNot": 35,
+          "nNot": 38,
           "delta": null,
           "ci": null
         },
         {
           "state": "HP rank in the lobby",
           "group": "bottom half",
-          "nFired": 6,
-          "nNot": 33,
-          "delta": 0.88,
+          "nFired": 7,
+          "nNot": 36,
+          "delta": 0.81,
           "ci": [
-            -1.03,
-            2.71
+            -0.94,
+            2.4
           ]
         }
       ]
@@ -80,7 +80,7 @@
       "status": "exploratory",
       "placementDelta": null,
       "ci": null,
-      "matches": 77,
+      "matches": 84,
       "matchesFired": 1,
       "window": null,
       "p": null,
@@ -94,8 +94,8 @@
       "status": "exploratory",
       "placementDelta": null,
       "ci": null,
-      "matches": 77,
-      "matchesFired": 77,
+      "matches": 84,
+      "matchesFired": 84,
       "window": null,
       "p": null,
       "q": null,
@@ -106,20 +106,20 @@
     "BOARD_003": {
       "verdict": "unproven",
       "status": "exploratory",
-      "placementDelta": -0.22,
+      "placementDelta": -0.47,
       "ci": [
-        -0.86,
-        0.41
+        -1.11,
+        0.16
       ],
-      "matches": 51,
-      "matchesFired": 32,
+      "matches": 57,
+      "matchesFired": 34,
       "window": "5-5",
-      "p": 0.575,
-      "q": 0.805,
+      "p": 0.267,
+      "q": 0.437,
       "discovery": {
         "n": 34,
         "delta": -0.14,
-        "q": 1
+        "q": 0.971
       },
       "holdout": null,
       "context": [
@@ -134,58 +134,58 @@
         {
           "state": "HP at the cut round",
           "group": "HP under 50",
-          "nFired": 16,
-          "nNot": 26,
-          "delta": -0.44,
+          "nFired": 17,
+          "nNot": 31,
+          "delta": -0.71,
           "ci": [
-            -1.18,
-            0.31
+            -1.4,
+            -0.04
           ]
         },
         {
           "state": "HP rank in the lobby",
           "group": "top half",
-          "nFired": 10,
+          "nFired": 11,
           "nNot": 16,
-          "delta": 0.19,
+          "delta": 0.14,
           "ci": [
-            -0.5,
-            0.85
+            -0.51,
+            0.77
           ]
         },
         {
           "state": "HP rank in the lobby",
           "group": "bottom half",
           "nFired": 8,
-          "nNot": 17,
-          "delta": -0.52,
+          "nNot": 21,
+          "delta": -0.64,
           "ci": [
-            -1.54,
-            0.43
+            -1.57,
+            0.22
           ]
         }
       ]
     },
     "BOARD_004": {
-      "verdict": "unproven",
+      "verdict": "predictive",
       "status": "exploratory",
-      "placementDelta": 1.47,
+      "placementDelta": 1.56,
       "ci": [
-        0.34,
-        2.55
+        0.57,
+        2.54
       ],
-      "matches": 74,
-      "matchesFired": 27,
+      "matches": 81,
+      "matchesFired": 30,
       "window": "4-5",
-      "p": 0.011,
-      "q": 0.105,
+      "p": 0.003,
+      "q": 0.03,
       "discovery": null,
       "holdout": {
         "kind": "prospective",
-        "n": 2,
-        "delta": null,
-        "p": null,
-        "q": null
+        "n": 9,
+        "delta": 1.17,
+        "p": 0.31,
+        "q": 0.62
       },
       "candidateSince": "2026-11-09",
       "context": [
@@ -193,30 +193,30 @@
           "state": "HP at the cut round",
           "group": "HP 50+",
           "nFired": 5,
-          "nNot": 29,
-          "delta": 1.5,
+          "nNot": 32,
+          "delta": 1.49,
           "ci": [
-            0.16,
-            2.64
+            0.12,
+            2.68
           ]
         },
         {
           "state": "HP at the cut round",
           "group": "HP under 50",
-          "nFired": 18,
-          "nNot": 22,
-          "delta": 0.58,
+          "nFired": 21,
+          "nNot": 23,
+          "delta": 0.61,
           "ci": [
-            -1.02,
-            2.05
+            -0.78,
+            1.99
           ]
         },
         {
           "state": "HP rank in the lobby",
           "group": "top half",
           "nFired": 5,
-          "nNot": 30,
-          "delta": 1.13,
+          "nNot": 33,
+          "delta": 1.12,
           "ci": [
             0,
             2.1
@@ -225,12 +225,12 @@
         {
           "state": "HP rank in the lobby",
           "group": "bottom half",
-          "nFired": 18,
-          "nNot": 21,
-          "delta": 0.56,
+          "nFired": 21,
+          "nNot": 22,
+          "delta": 0.57,
           "ci": [
-            -0.93,
-            2.05
+            -0.77,
+            1.89
           ]
         }
       ]
@@ -240,8 +240,8 @@
       "status": "exploratory",
       "placementDelta": null,
       "ci": null,
-      "matches": 77,
-      "matchesFired": 2,
+      "matches": 84,
+      "matchesFired": 4,
       "window": null,
       "p": null,
       "q": null,
@@ -254,7 +254,7 @@
       "status": "exploratory",
       "placementDelta": null,
       "ci": null,
-      "matches": 77,
+      "matches": 84,
       "matchesFired": 1,
       "window": null,
       "p": null,
@@ -268,8 +268,8 @@
       "status": "exploratory",
       "placementDelta": null,
       "ci": null,
-      "matches": 77,
-      "matchesFired": 74,
+      "matches": 84,
+      "matchesFired": 81,
       "window": null,
       "p": null,
       "q": null,
@@ -280,16 +280,16 @@
     "ECON_002": {
       "verdict": "unproven",
       "status": "exploratory",
-      "placementDelta": 1.88,
+      "placementDelta": 1.81,
       "ci": [
-        0.39,
-        3.2
+        0.38,
+        3.14
       ],
-      "matches": 74,
+      "matches": 81,
       "matchesFired": 9,
       "window": "4-5",
-      "p": 0.034,
-      "q": 0.135,
+      "p": 0.036,
+      "q": 0.144,
       "discovery": {
         "n": 0,
         "delta": null,
@@ -301,7 +301,7 @@
           "state": "HP at the cut round",
           "group": "HP 50+",
           "nFired": 2,
-          "nNot": 32,
+          "nNot": 35,
           "delta": null,
           "ci": null
         },
@@ -309,18 +309,18 @@
           "state": "HP at the cut round",
           "group": "HP under 50",
           "nFired": 6,
-          "nNot": 34,
-          "delta": 0.83,
+          "nNot": 38,
+          "delta": 0.73,
           "ci": [
-            -1.1,
-            2.64
+            -1.15,
+            2.54
           ]
         },
         {
           "state": "HP rank in the lobby",
           "group": "top half",
           "nFired": 1,
-          "nNot": 34,
+          "nNot": 37,
           "delta": null,
           "ci": null
         },
@@ -328,11 +328,11 @@
           "state": "HP rank in the lobby",
           "group": "bottom half",
           "nFired": 7,
-          "nNot": 32,
-          "delta": 0.73,
+          "nNot": 36,
+          "delta": 0.63,
           "ci": [
-            -0.94,
-            2.35
+            -1.05,
+            2.25
           ]
         }
       ]
@@ -340,20 +340,20 @@
     "ECON_003": {
       "verdict": "unproven",
       "status": "exploratory",
-      "placementDelta": 0.27,
+      "placementDelta": 0.22,
       "ci": [
-        -0.97,
-        1.57
+        -1.02,
+        1.47
       ],
-      "matches": 77,
+      "matches": 84,
       "matchesFired": 16,
       "window": "3-2",
-      "p": 0.72,
-      "q": 0.84,
+      "p": 0.78,
+      "q": 0.902,
       "discovery": {
-        "n": 46,
-        "delta": -0.95,
-        "q": 0.804
+        "n": 50,
+        "delta": -0.58,
+        "q": 0.971
       },
       "holdout": null,
       "context": [
@@ -361,11 +361,11 @@
           "state": "HP at the cut round",
           "group": "HP 50+",
           "nFired": 15,
-          "nNot": 61,
-          "delta": 0.17,
+          "nNot": 68,
+          "delta": 0.13,
           "ci": [
-            -1.09,
-            1.5
+            -1.15,
+            1.44
           ]
         },
         {
@@ -380,22 +380,22 @@
           "state": "HP rank in the lobby",
           "group": "top half",
           "nFired": 8,
-          "nNot": 33,
-          "delta": -0.72,
+          "nNot": 34,
+          "delta": -0.7,
           "ci": [
             -2,
-            0.63
+            0.6
           ]
         },
         {
           "state": "HP rank in the lobby",
           "group": "bottom half",
           "nFired": 8,
-          "nNot": 28,
-          "delta": 1.18,
+          "nNot": 34,
+          "delta": 1.15,
           "ci": [
-            -0.45,
-            2.75
+            -0.43,
+            2.72
           ]
         }
       ]
@@ -403,20 +403,20 @@
     "ECON_004": {
       "verdict": "unproven",
       "status": "exploratory",
-      "placementDelta": 0.29,
+      "placementDelta": 0.12,
       "ci": [
-        -0.87,
-        1.41
+        -0.92,
+        1.11
       ],
-      "matches": 74,
+      "matches": 81,
       "matchesFired": 60,
       "window": "4-5",
-      "p": 0.653,
-      "q": 0.831,
+      "p": 0.838,
+      "q": 0.902,
       "discovery": {
-        "n": 45,
-        "delta": 0.91,
-        "q": 0.775
+        "n": 48,
+        "delta": 1.17,
+        "q": 0.477
       },
       "holdout": null,
       "context": [
@@ -424,44 +424,44 @@
           "state": "HP at the cut round",
           "group": "HP 50+",
           "nFired": 25,
-          "nNot": 9,
-          "delta": 1.37,
+          "nNot": 12,
+          "delta": 1.15,
           "ci": [
-            0.51,
-            2.2
+            0.35,
+            1.89
           ]
         },
         {
           "state": "HP at the cut round",
           "group": "HP under 50",
           "nFired": 27,
-          "nNot": 13,
-          "delta": -0.27,
+          "nNot": 17,
+          "delta": -0.43,
           "ci": [
-            -1.74,
-            1.15
+            -1.81,
+            0.88
           ]
         },
         {
           "state": "HP rank in the lobby",
           "group": "top half",
           "nFired": 24,
-          "nNot": 11,
-          "delta": 0.84,
+          "nNot": 14,
+          "delta": 0.72,
           "ci": [
-            -0.02,
-            1.7
+            -0.06,
+            1.51
           ]
         },
         {
           "state": "HP rank in the lobby",
           "group": "bottom half",
           "nFired": 28,
-          "nNot": 11,
-          "delta": -0.4,
+          "nNot": 15,
+          "delta": -0.52,
           "ci": [
-            -1.92,
-            1.18
+            -1.9,
+            0.83
           ]
         }
       ]
@@ -469,23 +469,23 @@
     "ECON_005": {
       "verdict": "unproven",
       "status": "exploratory",
-      "placementDelta": 0.87,
+      "placementDelta": 0.67,
       "ci": [
-        -0.33,
-        2.09
+        -0.39,
+        1.76
       ],
-      "matches": 68,
-      "matchesFired": 27,
+      "matches": 75,
+      "matchesFired": 30,
       "window": "5-1",
-      "p": 0.157,
-      "q": 0.318,
+      "p": 0.237,
+      "q": 0.437,
       "discovery": null,
       "holdout": {
         "kind": "prospective",
-        "n": 2,
-        "delta": null,
-        "p": null,
-        "q": null
+        "n": 9,
+        "delta": -1.65,
+        "p": 0.93,
+        "q": 0.93
       },
       "candidateSince": "2026-10-14",
       "context": [
@@ -493,41 +493,41 @@
           "state": "HP at the cut round",
           "group": "HP 50+",
           "nFired": 2,
-          "nNot": 16,
+          "nNot": 17,
           "delta": null,
           "ci": null
         },
         {
           "state": "HP at the cut round",
           "group": "HP under 50",
-          "nFired": 14,
-          "nNot": 36,
-          "delta": 0.45,
+          "nFired": 17,
+          "nNot": 39,
+          "delta": 0.2,
           "ci": [
-            -0.87,
-            1.83
+            -0.99,
+            1.46
           ]
         },
         {
           "state": "HP rank in the lobby",
           "group": "top half",
-          "nFired": 5,
-          "nNot": 31,
-          "delta": 0.43,
+          "nFired": 7,
+          "nNot": 34,
+          "delta": 0.23,
           "ci": [
-            -0.82,
-            1.64
+            -0.83,
+            1.24
           ]
         },
         {
           "state": "HP rank in the lobby",
           "group": "bottom half",
-          "nFired": 11,
+          "nFired": 12,
           "nNot": 21,
-          "delta": 0.13,
+          "delta": 0.2,
           "ci": [
-            -1.43,
-            1.69
+            -1.26,
+            1.61
           ]
         }
       ]
@@ -535,32 +535,32 @@
     "HP_001": {
       "verdict": "unproven",
       "status": "exploratory",
-      "placementDelta": 1.16,
+      "placementDelta": 1.13,
       "ci": [
         0.14,
-        2.26
+        2.11
       ],
-      "matches": 77,
-      "matchesFired": 32,
+      "matches": 84,
+      "matchesFired": 36,
       "window": "3-2",
-      "p": 0.033,
-      "q": 0.135,
+      "p": 0.03,
+      "q": 0.144,
       "discovery": {
-        "n": 46,
-        "delta": 0.6,
-        "q": 0.836
+        "n": 50,
+        "delta": 1.29,
+        "q": 0.388
       },
       "holdout": null,
       "context": [
         {
           "state": "HP at the cut round",
           "group": "HP 50+",
-          "nFired": 31,
-          "nNot": 45,
-          "delta": 1.13,
+          "nFired": 35,
+          "nNot": 48,
+          "delta": 1.1,
           "ci": [
-            0.06,
-            2.18
+            0.1,
+            2.05
           ]
         },
         {
@@ -575,72 +575,6 @@
           "state": "HP rank in the lobby",
           "group": "top half",
           "nFired": 3,
-          "nNot": 38,
-          "delta": null,
-          "ci": null
-        },
-        {
-          "state": "HP rank in the lobby",
-          "group": "bottom half",
-          "nFired": 29,
-          "nNot": 7,
-          "delta": 0.1,
-          "ci": [
-            -1.75,
-            1.92
-          ]
-        }
-      ]
-    },
-    "HP_002": {
-      "verdict": "predictive",
-      "status": "confirmed",
-      "placementDelta": 2.03,
-      "ci": [
-        1.05,
-        2.95
-      ],
-      "matches": 77,
-      "matchesFired": 35,
-      "window": "4-1",
-      "p": 0.001,
-      "q": 0.008,
-      "discovery": {
-        "n": 46,
-        "delta": 2.13,
-        "q": 0.043
-      },
-      "holdout": {
-        "kind": "held-out",
-        "n": 31,
-        "delta": 2.14,
-        "p": 0.01,
-        "q": 0.01
-      },
-      "context": [
-        {
-          "state": "HP at the cut round",
-          "group": "HP 50+",
-          "nFired": 8,
-          "nNot": 42,
-          "delta": 1.32,
-          "ci": [
-            -0.57,
-            3.13
-          ]
-        },
-        {
-          "state": "HP at the cut round",
-          "group": "HP under 50",
-          "nFired": 27,
-          "nNot": 0,
-          "delta": null,
-          "ci": null
-        },
-        {
-          "state": "HP rank in the lobby",
-          "group": "top half",
-          "nFired": 1,
           "nNot": 39,
           "delta": null,
           "ci": null
@@ -648,7 +582,73 @@
         {
           "state": "HP rank in the lobby",
           "group": "bottom half",
-          "nFired": 34,
+          "nFired": 33,
+          "nNot": 9,
+          "delta": 0.09,
+          "ci": [
+            -1.47,
+            1.65
+          ]
+        }
+      ]
+    },
+    "HP_002": {
+      "verdict": "predictive",
+      "status": "confirmed",
+      "placementDelta": 1.99,
+      "ci": [
+        1.07,
+        2.9
+      ],
+      "matches": 84,
+      "matchesFired": 40,
+      "window": "4-1",
+      "p": 0,
+      "q": 0.003,
+      "discovery": {
+        "n": 50,
+        "delta": 2.5,
+        "q": 0.008
+      },
+      "holdout": {
+        "kind": "held-out",
+        "n": 34,
+        "delta": 2,
+        "p": 0.009,
+        "q": 0.015
+      },
+      "context": [
+        {
+          "state": "HP at the cut round",
+          "group": "HP 50+",
+          "nFired": 10,
+          "nNot": 44,
+          "delta": 0.97,
+          "ci": [
+            -0.65,
+            2.58
+          ]
+        },
+        {
+          "state": "HP at the cut round",
+          "group": "HP under 50",
+          "nFired": 30,
+          "nNot": 0,
+          "delta": null,
+          "ci": null
+        },
+        {
+          "state": "HP rank in the lobby",
+          "group": "top half",
+          "nFired": 2,
+          "nNot": 41,
+          "delta": null,
+          "ci": null
+        },
+        {
+          "state": "HP rank in the lobby",
+          "group": "bottom half",
+          "nFired": 38,
           "nNot": 3,
           "delta": null,
           "ci": null
@@ -658,53 +658,53 @@
     "HP_003": {
       "verdict": "predictive",
       "status": "confirmed",
-      "placementDelta": 2.31,
+      "placementDelta": 2.28,
       "ci": [
-        1.28,
-        3.27
+        1.32,
+        3.22
       ],
-      "matches": 68,
-      "matchesFired": 25,
+      "matches": 75,
+      "matchesFired": 26,
       "window": "5-1",
       "p": 0,
-      "q": 0.006,
+      "q": 0.003,
       "discovery": {
-        "n": 44,
-        "delta": 2.64,
-        "q": 0.011
+        "n": 46,
+        "delta": 2.8,
+        "q": 0.003
       },
       "holdout": {
         "kind": "held-out",
-        "n": 24,
-        "delta": 2.08,
-        "p": 0.002,
-        "q": 0.004
+        "n": 29,
+        "delta": 1.54,
+        "p": 0.015,
+        "q": 0.015
       },
       "context": [
         {
           "state": "HP at the cut round",
           "group": "HP 50+",
           "nFired": 0,
-          "nNot": 18,
+          "nNot": 19,
           "delta": null,
           "ci": null
         },
         {
           "state": "HP at the cut round",
           "group": "HP under 50",
-          "nFired": 25,
-          "nNot": 25,
-          "delta": 2.08,
+          "nFired": 26,
+          "nNot": 30,
+          "delta": 1.99,
           "ci": [
-            0.96,
-            3.08
+            0.94,
+            3.01
           ]
         },
         {
           "state": "HP rank in the lobby",
           "group": "top half",
           "nFired": 0,
-          "nNot": 36,
+          "nNot": 41,
           "delta": null,
           "ci": null
         },
@@ -712,11 +712,11 @@
           "state": "HP rank in the lobby",
           "group": "bottom half",
           "nFired": 25,
-          "nNot": 7,
-          "delta": 1.22,
+          "nNot": 8,
+          "delta": 0.99,
           "ci": [
-            -0.14,
-            2.47
+            -0.34,
+            2.26
           ]
         }
       ]
@@ -724,16 +724,16 @@
     "ITEM_001": {
       "verdict": "unproven",
       "status": "exploratory",
-      "placementDelta": 1.17,
+      "placementDelta": 0.86,
       "ci": [
-        -0.67,
-        2.86
+        -0.74,
+        2.43
       ],
-      "matches": 74,
-      "matchesFired": 10,
+      "matches": 81,
+      "matchesFired": 13,
       "window": "4-5",
-      "p": 0.187,
-      "q": 0.327,
+      "p": 0.264,
+      "q": 0.437,
       "discovery": {
         "n": 0,
         "delta": null,
@@ -744,39 +744,39 @@
         {
           "state": "HP at the cut round",
           "group": "HP 50+",
-          "nFired": 3,
-          "nNot": 31,
+          "nFired": 4,
+          "nNot": 33,
           "delta": null,
           "ci": null
         },
         {
           "state": "HP at the cut round",
           "group": "HP under 50",
-          "nFired": 5,
-          "nNot": 35,
-          "delta": 2.14,
+          "nFired": 6,
+          "nNot": 38,
+          "delta": 1.89,
           "ci": [
-            1.03,
-            3.29
+            0.84,
+            2.97
           ]
         },
         {
           "state": "HP rank in the lobby",
           "group": "top half",
-          "nFired": 3,
-          "nNot": 32,
+          "nFired": 4,
+          "nNot": 34,
           "delta": null,
           "ci": null
         },
         {
           "state": "HP rank in the lobby",
           "group": "bottom half",
-          "nFired": 5,
-          "nNot": 34,
-          "delta": 2,
+          "nFired": 6,
+          "nNot": 37,
+          "delta": 1.75,
           "ci": [
-            0.86,
-            3.11
+            0.73,
+            2.84
           ]
         }
       ]
@@ -786,7 +786,7 @@
       "status": "exploratory",
       "placementDelta": null,
       "ci": null,
-      "matches": 77,
+      "matches": 84,
       "matchesFired": 4,
       "window": null,
       "p": null,
@@ -798,65 +798,65 @@
     "ITEM_003": {
       "verdict": "unproven",
       "status": "exploratory",
-      "placementDelta": -0.15,
+      "placementDelta": -0.83,
       "ci": [
-        -1.19,
-        0.85
+        -1.86,
+        0.25
       ],
-      "matches": 77,
-      "matchesFired": 37,
+      "matches": 84,
+      "matchesFired": 21,
       "window": "4-1",
-      "p": 0.813,
-      "q": 0.91,
+      "p": 0.177,
+      "q": 0.381,
       "discovery": {
-        "n": 46,
-        "delta": 0.57,
-        "q": 0.836
+        "n": 50,
+        "delta": -1.02,
+        "q": 0.748
       },
       "holdout": null,
       "context": [
         {
           "state": "HP at the cut round",
           "group": "HP 50+",
-          "nFired": 20,
-          "nNot": 30,
-          "delta": -0.4,
+          "nFired": 10,
+          "nNot": 44,
+          "delta": -0.63,
           "ci": [
-            -1.43,
-            0.58
+            -1.64,
+            0.35
           ]
         },
         {
           "state": "HP at the cut round",
           "group": "HP under 50",
-          "nFired": 17,
-          "nNot": 10,
-          "delta": -1.01,
+          "nFired": 11,
+          "nNot": 19,
+          "delta": -2.22,
           "ci": [
-            -2.75,
-            0.97
+            -3.85,
+            -0.45
           ]
         },
         {
           "state": "HP rank in the lobby",
           "group": "top half",
-          "nFired": 15,
-          "nNot": 25,
-          "delta": 0.23,
+          "nFired": 7,
+          "nNot": 36,
+          "delta": -0.19,
           "ci": [
-            -0.68,
-            1.12
+            -1.27,
+            0.79
           ]
         },
         {
           "state": "HP rank in the lobby",
           "group": "bottom half",
-          "nFired": 22,
-          "nNot": 15,
-          "delta": -1.58,
+          "nFired": 14,
+          "nNot": 27,
+          "delta": -2.19,
           "ci": [
-            -3.09,
-            -0.01
+            -3.53,
+            -0.68
           ]
         }
       ]
@@ -864,65 +864,65 @@
     "ITEM_005": {
       "verdict": "unproven",
       "status": "exploratory",
-      "placementDelta": 0.49,
+      "placementDelta": 0.57,
       "ci": [
-        -0.7,
-        1.67
+        -0.5,
+        1.62
       ],
-      "matches": 77,
-      "matchesFired": 31,
+      "matches": 84,
+      "matchesFired": 36,
       "window": "4-1",
-      "p": 0.38,
-      "q": 0.624,
+      "p": 0.281,
+      "q": 0.437,
       "discovery": {
-        "n": 46,
-        "delta": -1.16,
-        "q": 0.775
+        "n": 50,
+        "delta": 0.12,
+        "q": 0.971
       },
       "holdout": null,
       "context": [
         {
           "state": "HP at the cut round",
           "group": "HP 50+",
-          "nFired": 8,
-          "nNot": 42,
-          "delta": -1.21,
+          "nFired": 10,
+          "nNot": 44,
+          "delta": -1,
           "ci": [
-            -2.24,
-            -0.21
+            -1.89,
+            -0.1
           ]
         },
         {
           "state": "HP at the cut round",
           "group": "HP under 50",
-          "nFired": 19,
-          "nNot": 8,
-          "delta": -0.47,
+          "nFired": 21,
+          "nNot": 9,
+          "delta": -0.33,
           "ci": [
-            -2.49,
-            1.55
+            -2.08,
+            1.41
           ]
         },
         {
           "state": "HP rank in the lobby",
           "group": "top half",
-          "nFired": 6,
-          "nNot": 34,
-          "delta": -0.77,
+          "nFired": 7,
+          "nNot": 36,
+          "delta": -0.7,
           "ci": [
-            -1.81,
-            0.26
+            -1.66,
+            0.21
           ]
         },
         {
           "state": "HP rank in the lobby",
           "group": "bottom half",
-          "nFired": 21,
-          "nNot": 16,
-          "delta": -0.51,
+          "nFired": 24,
+          "nNot": 17,
+          "delta": -0.43,
           "ci": [
-            -2.09,
-            1.15
+            -1.9,
+            1.05
           ]
         }
       ]
@@ -930,20 +930,20 @@
     "ITEM_006": {
       "verdict": "unproven",
       "status": "exploratory",
-      "placementDelta": 1.99,
+      "placementDelta": 1.77,
       "ci": [
-        0.56,
-        3.32
+        0.34,
+        3.12
       ],
-      "matches": 74,
-      "matchesFired": 11,
-      "window": "4-5",
-      "p": 0.032,
-      "q": 0.135,
+      "matches": 84,
+      "matchesFired": 10,
+      "window": "4-1",
+      "p": 0.059,
+      "q": 0.206,
       "discovery": null,
       "holdout": {
         "kind": "prospective",
-        "n": 0,
+        "n": 7,
         "delta": null,
         "p": null,
         "q": null
@@ -954,7 +954,7 @@
           "state": "HP at the cut round",
           "group": "HP 50+",
           "nFired": 0,
-          "nNot": 34,
+          "nNot": 54,
           "delta": null,
           "ci": null
         },
@@ -962,18 +962,18 @@
           "state": "HP at the cut round",
           "group": "HP under 50",
           "nFired": 7,
-          "nNot": 33,
-          "delta": 1.06,
+          "nNot": 23,
+          "delta": 0.3,
           "ci": [
-            -0.52,
-            2.56
+            -1.36,
+            1.96
           ]
         },
         {
           "state": "HP rank in the lobby",
           "group": "top half",
           "nFired": 0,
-          "nNot": 35,
+          "nNot": 43,
           "delta": null,
           "ci": null
         },
@@ -981,11 +981,11 @@
           "state": "HP rank in the lobby",
           "group": "bottom half",
           "nFired": 7,
-          "nNot": 32,
-          "delta": 0.91,
+          "nNot": 34,
+          "delta": 0.59,
           "ci": [
-            -0.71,
-            2.39
+            -0.98,
+            2.14
           ]
         }
       ]
@@ -993,32 +993,32 @@
     "LEVEL_001": {
       "verdict": "unproven",
       "status": "exploratory",
-      "placementDelta": 0.88,
+      "placementDelta": 0.72,
       "ci": [
-        -0.43,
-        2.09
+        -0.48,
+        1.9
       ],
-      "matches": 77,
-      "matchesFired": 20,
+      "matches": 84,
+      "matchesFired": 22,
       "window": "3-2",
-      "p": 0.165,
-      "q": 0.318,
+      "p": 0.218,
+      "q": 0.436,
       "discovery": {
-        "n": 46,
-        "delta": 0.27,
-        "q": 1
+        "n": 50,
+        "delta": 0.73,
+        "q": 0.756
       },
       "holdout": null,
       "context": [
         {
           "state": "HP at the cut round",
           "group": "HP 50+",
-          "nFired": 19,
-          "nNot": 57,
-          "delta": 0.82,
+          "nFired": 21,
+          "nNot": 62,
+          "delta": 0.66,
           "ci": [
-            -0.47,
-            2.14
+            -0.53,
+            1.87
           ]
         },
         {
@@ -1033,22 +1033,22 @@
           "state": "HP rank in the lobby",
           "group": "top half",
           "nFired": 6,
-          "nNot": 35,
-          "delta": 1.51,
+          "nNot": 36,
+          "delta": 1.53,
           "ci": [
-            -0.49,
-            3.28
+            -0.47,
+            3.25
           ]
         },
         {
           "state": "HP rank in the lobby",
           "group": "bottom half",
-          "nFired": 14,
-          "nNot": 22,
-          "delta": -0.14,
+          "nFired": 16,
+          "nNot": 26,
+          "delta": -0.32,
           "ci": [
-            -1.86,
-            1.56
+            -1.84,
+            1.26
           ]
         }
       ]
@@ -1056,62 +1056,65 @@
     "LEVEL_003": {
       "verdict": "unproven",
       "status": "exploratory",
-      "placementDelta": -0.07,
+      "placementDelta": -0.23,
       "ci": [
-        -1.34,
-        1.14
+        -1.35,
+        0.87
       ],
-      "matches": 74,
-      "matchesFired": 14,
+      "matches": 81,
+      "matchesFired": 16,
       "window": "4-5",
-      "p": 0.952,
-      "q": 0.952,
+      "p": 0.765,
+      "q": 0.902,
       "discovery": {
-        "n": 45,
-        "delta": 0,
-        "q": 1
+        "n": 48,
+        "delta": -0.27,
+        "q": 0.971
       },
       "holdout": null,
       "context": [
         {
           "state": "HP at the cut round",
           "group": "HP 50+",
-          "nFired": 5,
-          "nNot": 29,
-          "delta": 1.27,
+          "nFired": 6,
+          "nNot": 31,
+          "delta": 1.06,
           "ci": [
-            -0.63,
-            2.87
+            -0.49,
+            2.49
           ]
         },
         {
           "state": "HP at the cut round",
           "group": "HP under 50",
-          "nFired": 9,
-          "nNot": 31,
-          "delta": -1.31,
+          "nFired": 10,
+          "nNot": 34,
+          "delta": -1.43,
           "ci": [
-            -2.97,
-            0.36
+            -2.92,
+            0.08
           ]
         },
         {
           "state": "HP rank in the lobby",
           "group": "top half",
-          "nFired": 4,
-          "nNot": 31,
-          "delta": null,
-          "ci": null
+          "nFired": 5,
+          "nNot": 33,
+          "delta": 0.66,
+          "ci": [
+            -0.89,
+            2.19
+          ]
         },
         {
           "state": "HP rank in the lobby",
           "group": "bottom half",
-          "nFired": 10,
-          "nNot": 29,
-          "delta": -1.29,
+          "nFired": 11,
+          "nNot": 32,
+          "delta": -1.41,
           "ci": [
-            -2.91,
-            0.27
+            -2.8,
+            0.06
           ]
         }
       ]
@@ -1119,32 +1122,32 @@
     "LEVEL_004": {
       "verdict": "unproven",
       "status": "exploratory",
-      "placementDelta": -1.06,
+      "placementDelta": -0.89,
       "ci": [
-        -2.11,
-        0.05
+        -1.87,
+        0.14
       ],
-      "matches": 77,
-      "matchesFired": 27,
+      "matches": 84,
+      "matchesFired": 33,
       "window": "3-2",
-      "p": 0.073,
-      "q": 0.197,
+      "p": 0.106,
+      "q": 0.296,
       "discovery": {
-        "n": 46,
-        "delta": -1,
-        "q": 0.775
+        "n": 50,
+        "delta": -1.36,
+        "q": 0.332
       },
       "holdout": null,
       "context": [
         {
           "state": "HP at the cut round",
           "group": "HP 50+",
-          "nFired": 23,
-          "nNot": 53,
-          "delta": -1.03,
+          "nFired": 27,
+          "nNot": 56,
+          "delta": -0.87,
           "ci": [
-            -2.08,
-            0.04
+            -1.83,
+            0.14
           ]
         },
         {
@@ -1158,23 +1161,23 @@
         {
           "state": "HP rank in the lobby",
           "group": "top half",
-          "nFired": 16,
+          "nFired": 17,
           "nNot": 25,
-          "delta": -1.37,
+          "delta": -1.36,
           "ci": [
-            -2.48,
-            -0.28
+            -2.43,
+            -0.3
           ]
         },
         {
           "state": "HP rank in the lobby",
           "group": "bottom half",
-          "nFired": 7,
-          "nNot": 29,
-          "delta": 0.25,
+          "nFired": 10,
+          "nNot": 32,
+          "delta": 0.3,
           "ci": [
-            -1.87,
-            2.23
+            -1.46,
+            1.97
           ]
         }
       ]
@@ -1182,16 +1185,16 @@
     "LEVEL_005": {
       "verdict": "unproven",
       "status": "exploratory",
-      "placementDelta": 0.26,
+      "placementDelta": 0.16,
       "ci": [
-        -0.9,
-        1.34
+        -0.75,
+        1
       ],
-      "matches": 51,
-      "matchesFired": 8,
+      "matches": 57,
+      "matchesFired": 12,
       "window": "5-5",
-      "p": 0.651,
-      "q": 0.831,
+      "p": 0.805,
+      "q": 0.902,
       "discovery": {
         "n": 34,
         "delta": 0.04,
@@ -1210,18 +1213,18 @@
         {
           "state": "HP at the cut round",
           "group": "HP under 50",
-          "nFired": 6,
-          "nNot": 36,
-          "delta": 0.17,
+          "nFired": 10,
+          "nNot": 38,
+          "delta": 0.04,
           "ci": [
-            -1.14,
-            1.39
+            -0.94,
+            0.96
           ]
         },
         {
           "state": "HP rank in the lobby",
           "group": "top half",
-          "nFired": 2,
+          "nFired": 3,
           "nNot": 24,
           "delta": null,
           "ci": null
@@ -1229,12 +1232,12 @@
         {
           "state": "HP rank in the lobby",
           "group": "bottom half",
-          "nFired": 5,
-          "nNot": 20,
-          "delta": 0.15,
+          "nFired": 8,
+          "nNot": 21,
+          "delta": 0.05,
           "ci": [
-            -1.25,
-            1.3
+            -0.98,
+            0.98
           ]
         }
       ]
@@ -1242,65 +1245,65 @@
     "LEVEL_006": {
       "verdict": "unproven",
       "status": "exploratory",
-      "placementDelta": 1.16,
+      "placementDelta": 1,
       "ci": [
-        -0.22,
-        2.52
+        -0.21,
+        2.24
       ],
-      "matches": 77,
-      "matchesFired": 12,
+      "matches": 84,
+      "matchesFired": 14,
       "window": "4-1",
-      "p": 0.131,
-      "q": 0.305,
+      "p": 0.146,
+      "q": 0.372,
       "discovery": {
-        "n": 46,
-        "delta": 0.23,
-        "q": 1
+        "n": 50,
+        "delta": 0.46,
+        "q": 0.971
       },
       "holdout": null,
       "context": [
         {
           "state": "HP at the cut round",
           "group": "HP 50+",
-          "nFired": 7,
-          "nNot": 43,
-          "delta": 0.75,
+          "nFired": 8,
+          "nNot": 46,
+          "delta": 0.6,
           "ci": [
-            -0.7,
-            2.19
+            -0.72,
+            1.89
           ]
         },
         {
           "state": "HP at the cut round",
           "group": "HP under 50",
-          "nFired": 5,
-          "nNot": 22,
-          "delta": 1.39,
+          "nFired": 6,
+          "nNot": 24,
+          "delta": 1.13,
           "ci": [
-            -0.77,
-            3.16
+            -0.83,
+            2.71
           ]
         },
         {
           "state": "HP rank in the lobby",
           "group": "top half",
-          "nFired": 6,
-          "nNot": 34,
-          "delta": 0.6,
+          "nFired": 7,
+          "nNot": 36,
+          "delta": 0.49,
           "ci": [
-            -0.86,
-            1.92
+            -0.73,
+            1.63
           ]
         },
         {
           "state": "HP rank in the lobby",
           "group": "bottom half",
-          "nFired": 6,
-          "nNot": 31,
-          "delta": 1.64,
+          "nFired": 7,
+          "nNot": 34,
+          "delta": 1.45,
           "ci": [
-            -0.17,
-            3.15
+            -0.18,
+            2.87
           ]
         }
       ]
@@ -1308,16 +1311,16 @@
     "LOBBY_001": {
       "verdict": "unproven",
       "status": "exploratory",
-      "placementDelta": -0.44,
+      "placementDelta": -0.13,
       "ci": [
-        -2.13,
-        1.3
+        -1.84,
+        1.46
       ],
-      "matches": 68,
-      "matchesFired": 7,
+      "matches": 75,
+      "matchesFired": 8,
       "window": "5-1",
-      "p": 0.691,
-      "q": 0.84,
+      "p": 0.93,
+      "q": 0.942,
       "discovery": {
         "n": 0,
         "delta": null,
@@ -1329,38 +1332,38 @@
           "state": "HP at the cut round",
           "group": "HP 50+",
           "nFired": 0,
-          "nNot": 18,
+          "nNot": 19,
           "delta": null,
           "ci": null
         },
         {
           "state": "HP at the cut round",
           "group": "HP under 50",
-          "nFired": 6,
-          "nNot": 44,
-          "delta": -0.93,
+          "nFired": 7,
+          "nNot": 49,
+          "delta": -0.61,
           "ci": [
-            -2.67,
-            0.87
+            -2.33,
+            1
           ]
         },
         {
           "state": "HP rank in the lobby",
           "group": "top half",
           "nFired": 0,
-          "nNot": 36,
+          "nNot": 41,
           "delta": null,
           "ci": null
         },
         {
           "state": "HP rank in the lobby",
           "group": "bottom half",
-          "nFired": 6,
+          "nFired": 7,
           "nNot": 26,
-          "delta": -1.96,
+          "delta": -1.6,
           "ci": [
-            -3.74,
-            -0.1
+            -3.41,
+            0.09
           ]
         }
       ]
@@ -1368,16 +1371,16 @@
     "LOBBY_002": {
       "verdict": "unproven",
       "status": "exploratory",
-      "placementDelta": 1.9,
+      "placementDelta": 1.84,
       "ci": [
-        0.39,
-        3.32
+        0.33,
+        3.24
       ],
-      "matches": 77,
+      "matches": 84,
       "matchesFired": 10,
       "window": "3-2",
-      "p": 0.019,
-      "q": 0.134,
+      "p": 0.018,
+      "q": 0.127,
       "discovery": {
         "n": 0,
         "delta": null,
@@ -1389,11 +1392,11 @@
           "state": "HP at the cut round",
           "group": "HP 50+",
           "nFired": 9,
-          "nNot": 67,
-          "delta": 1.9,
+          "nNot": 74,
+          "delta": 1.84,
           "ci": [
-            0.28,
-            3.41
+            0.24,
+            3.4
           ]
         },
         {
@@ -1408,7 +1411,7 @@
           "state": "HP rank in the lobby",
           "group": "top half",
           "nFired": 0,
-          "nNot": 41,
+          "nNot": 42,
           "delta": null,
           "ci": null
         },
@@ -1416,11 +1419,11 @@
           "state": "HP rank in the lobby",
           "group": "bottom half",
           "nFired": 10,
-          "nNot": 26,
-          "delta": 1.27,
+          "nNot": 32,
+          "delta": 1.22,
           "ci": [
-            -0.37,
-            2.86
+            -0.34,
+            2.8
           ]
         }
       ]
@@ -1430,7 +1433,7 @@
       "status": "exploratory",
       "placementDelta": null,
       "ci": null,
-      "matches": 77,
+      "matches": 84,
       "matchesFired": 8,
       "window": null,
       "p": null,
@@ -1445,8 +1448,8 @@
       "status": "exploratory",
       "placementDelta": null,
       "ci": null,
-      "matches": 77,
-      "matchesFired": 76,
+      "matches": 84,
+      "matchesFired": 82,
       "window": null,
       "p": null,
       "q": null,
@@ -1459,8 +1462,8 @@
       "status": "exploratory",
       "placementDelta": null,
       "ci": null,
-      "matches": 77,
-      "matchesFired": 3,
+      "matches": 84,
+      "matchesFired": 1,
       "window": null,
       "p": null,
       "q": null,
@@ -1473,7 +1476,7 @@
       "status": "exploratory",
       "placementDelta": null,
       "ci": null,
-      "matches": 77,
+      "matches": 84,
       "matchesFired": 2,
       "window": null,
       "p": null,
@@ -1485,62 +1488,62 @@
     "ROLL_003": {
       "verdict": "unproven",
       "status": "exploratory",
-      "placementDelta": -0.14,
+      "placementDelta": -0.24,
       "ci": [
-        -1.33,
-        1.01
+        -1.27,
+        0.82
       ],
-      "matches": 77,
-      "matchesFired": 17,
-      "window": "4-1",
-      "p": 0.848,
-      "q": 0.913,
+      "matches": 81,
+      "matchesFired": 18,
+      "window": "4-5",
+      "p": 0.721,
+      "q": 0.902,
       "discovery": {
-        "n": 46,
-        "delta": -0.38,
-        "q": 1
+        "n": 48,
+        "delta": -0.26,
+        "q": 0.971
       },
       "holdout": null,
       "context": [
         {
           "state": "HP at the cut round",
           "group": "HP 50+",
-          "nFired": 10,
-          "nNot": 40,
-          "delta": 0.45,
-          "ci": [
-            -0.83,
-            1.67
-          ]
-        },
-        {
-          "state": "HP at the cut round",
-          "group": "HP under 50",
-          "nFired": 3,
-          "nNot": 24,
+          "nFired": 4,
+          "nNot": 33,
           "delta": null,
           "ci": null
         },
         {
+          "state": "HP at the cut round",
+          "group": "HP under 50",
+          "nFired": 13,
+          "nNot": 31,
+          "delta": -1.71,
+          "ci": [
+            -2.97,
+            -0.38
+          ]
+        },
+        {
           "state": "HP rank in the lobby",
           "group": "top half",
-          "nFired": 7,
+          "nFired": 5,
           "nNot": 33,
-          "delta": 1.34,
+          "delta": 0.89,
           "ci": [
-            -0.12,
-            2.64
+            -0.62,
+            2.25
           ]
         },
         {
           "state": "HP rank in the lobby",
           "group": "bottom half",
-          "nFired": 6,
+          "nFired": 12,
           "nNot": 31,
-          "delta": -1.74,
+          "delta": -1.61,
           "ci": [
-            -3.49,
-            0.29
+            -2.92,
+            -0.2
           ]
         }
       ]
@@ -1548,16 +1551,16 @@
     "ROLL_004": {
       "verdict": "unproven",
       "status": "exploratory",
-      "placementDelta": 1.55,
+      "placementDelta": 1.51,
       "ci": [
-        -0.57,
-        3.6
+        -0.61,
+        3.55
       ],
-      "matches": 77,
+      "matches": 84,
       "matchesFired": 5,
       "window": "4-1",
-      "p": 0.17,
-      "q": 0.318,
+      "p": 0.174,
+      "q": 0.381,
       "discovery": {
         "n": 0,
         "delta": null,
@@ -1569,7 +1572,7 @@
           "state": "HP at the cut round",
           "group": "HP 50+",
           "nFired": 3,
-          "nNot": 47,
+          "nNot": 51,
           "delta": null,
           "ci": null
         },
@@ -1577,7 +1580,7 @@
           "state": "HP at the cut round",
           "group": "HP under 50",
           "nFired": 2,
-          "nNot": 25,
+          "nNot": 28,
           "delta": null,
           "ci": null
         },
@@ -1585,7 +1588,7 @@
           "state": "HP rank in the lobby",
           "group": "top half",
           "nFired": 1,
-          "nNot": 39,
+          "nNot": 42,
           "delta": null,
           "ci": null
         },
@@ -1593,7 +1596,7 @@
           "state": "HP rank in the lobby",
           "group": "bottom half",
           "nFired": 4,
-          "nNot": 33,
+          "nNot": 37,
           "delta": null,
           "ci": null
         }
@@ -1604,7 +1607,7 @@
       "status": "exploratory",
       "placementDelta": null,
       "ci": null,
-      "matches": 77,
+      "matches": 84,
       "matchesFired": 2,
       "window": null,
       "p": null,
@@ -1616,20 +1619,20 @@
     "ROLL_006": {
       "verdict": "unproven",
       "status": "exploratory",
-      "placementDelta": 0.74,
+      "placementDelta": 0.82,
       "ci": [
-        -1.17,
-        2.63
+        -0.89,
+        2.51
       ],
-      "matches": 77,
-      "matchesFired": 10,
+      "matches": 84,
+      "matchesFired": 11,
       "window": "4-1",
-      "p": 0.401,
-      "q": 0.624,
+      "p": 0.321,
+      "q": 0.473,
       "discovery": null,
       "holdout": {
         "kind": "prospective",
-        "n": 3,
+        "n": 10,
         "delta": null,
         "p": null,
         "q": null
@@ -1640,38 +1643,38 @@
           "state": "HP at the cut round",
           "group": "HP 50+",
           "nFired": 2,
-          "nNot": 48,
+          "nNot": 52,
           "delta": null,
           "ci": null
         },
         {
           "state": "HP at the cut round",
           "group": "HP under 50",
-          "nFired": 7,
-          "nNot": 20,
-          "delta": -1.86,
+          "nFired": 8,
+          "nNot": 22,
+          "delta": -1.73,
           "ci": [
-            -4.05,
-            0.45
+            -3.77,
+            0.33
           ]
         },
         {
           "state": "HP rank in the lobby",
           "group": "top half",
           "nFired": 0,
-          "nNot": 40,
+          "nNot": 43,
           "delta": null,
           "ci": null
         },
         {
           "state": "HP rank in the lobby",
           "group": "bottom half",
-          "nFired": 9,
-          "nNot": 28,
-          "delta": -0.61,
+          "nFired": 10,
+          "nNot": 31,
+          "delta": -0.55,
           "ci": [
-            -2.77,
-            1.48
+            -2.4,
+            1.25
           ]
         }
       ]
@@ -1679,20 +1682,20 @@
     "SCOUT_001": {
       "verdict": "unproven",
       "status": "exploratory",
-      "placementDelta": 0.13,
+      "placementDelta": -0.06,
       "ci": [
-        -1.03,
-        1.26
+        -1.14,
+        1.04
       ],
-      "matches": 68,
-      "matchesFired": 13,
+      "matches": 75,
+      "matchesFired": 14,
       "window": "5-1",
-      "p": 0.886,
-      "q": 0.919,
+      "p": 0.942,
+      "q": 0.942,
       "discovery": null,
       "holdout": {
         "kind": "prospective",
-        "n": 0,
+        "n": 7,
         "delta": null,
         "p": null,
         "q": null
@@ -1702,7 +1705,7 @@
         {
           "state": "HP at the cut round",
           "group": "HP 50+",
-          "nFired": 1,
+          "nFired": 2,
           "nNot": 17,
           "delta": null,
           "ci": null
@@ -1711,33 +1714,33 @@
           "state": "HP at the cut round",
           "group": "HP under 50",
           "nFired": 12,
-          "nNot": 38,
-          "delta": -0.31,
+          "nNot": 44,
+          "delta": -0.39,
           "ci": [
-            -1.66,
-            0.94
+            -1.69,
+            0.9
           ]
         },
         {
           "state": "HP rank in the lobby",
           "group": "top half",
-          "nFired": 5,
-          "nNot": 31,
-          "delta": -0.74,
+          "nFired": 6,
+          "nNot": 35,
+          "delta": -0.72,
           "ci": [
-            -1.73,
-            0.21
+            -1.67,
+            0.11
           ]
         },
         {
           "state": "HP rank in the lobby",
           "group": "bottom half",
           "nFired": 8,
-          "nNot": 24,
-          "delta": 0.04,
+          "nNot": 25,
+          "delta": 0,
           "ci": [
-            -1.33,
-            1.25
+            -1.26,
+            1.19
           ]
         }
       ]
@@ -1745,20 +1748,20 @@
     "SHOP_001": {
       "verdict": "unproven",
       "status": "exploratory",
-      "placementDelta": 0.51,
+      "placementDelta": 0.45,
       "ci": [
-        -1.08,
-        2.14
+        -1.15,
+        2.05
       ],
-      "matches": 74,
+      "matches": 81,
       "matchesFired": 14,
       "window": "4-5",
-      "p": 0.513,
-      "q": 0.756,
+      "p": 0.569,
+      "q": 0.796,
       "discovery": null,
       "holdout": {
         "kind": "prospective",
-        "n": 0,
+        "n": 7,
         "delta": null,
         "p": null,
         "q": null
@@ -1769,7 +1772,7 @@
           "state": "HP at the cut round",
           "group": "HP 50+",
           "nFired": 1,
-          "nNot": 33,
+          "nNot": 36,
           "delta": null,
           "ci": null
         },
@@ -1777,18 +1780,18 @@
           "state": "HP at the cut round",
           "group": "HP under 50",
           "nFired": 10,
-          "nNot": 30,
-          "delta": -0.43,
+          "nNot": 34,
+          "delta": -0.52,
           "ci": [
-            -2.27,
-            1.33
+            -2.34,
+            1.22
           ]
         },
         {
           "state": "HP rank in the lobby",
           "group": "top half",
           "nFired": 2,
-          "nNot": 33,
+          "nNot": 36,
           "delta": null,
           "ci": null
         },
@@ -1796,11 +1799,11 @@
           "state": "HP rank in the lobby",
           "group": "bottom half",
           "nFired": 9,
-          "nNot": 30,
-          "delta": -0.04,
+          "nNot": 34,
+          "delta": -0.13,
           "ci": [
-            -1.88,
-            1.77
+            -1.9,
+            1.56
           ]
         }
       ]
@@ -1808,16 +1811,16 @@
     "STREAK_001": {
       "verdict": "unproven",
       "status": "exploratory",
-      "placementDelta": 1.07,
+      "placementDelta": 0.19,
       "ci": [
-        0.28,
-        1.87
+        -1.14,
+        1.38
       ],
-      "matches": 51,
-      "matchesFired": 63,
+      "matches": 57,
+      "matchesFired": 68,
       "window": "5-5",
-      "p": 0.061,
-      "q": 0.19,
+      "p": 0.776,
+      "q": 0.902,
       "discovery": {
         "n": 0,
         "delta": null,
@@ -1836,30 +1839,30 @@
         {
           "state": "HP at the cut round",
           "group": "HP under 50",
-          "nFired": 36,
-          "nNot": 6,
-          "delta": 1,
+          "nFired": 40,
+          "nNot": 8,
+          "delta": 0.05,
           "ci": [
-            0.17,
-            1.86
+            -1.3,
+            1.33
           ]
         },
         {
           "state": "HP rank in the lobby",
           "group": "top half",
-          "nFired": 21,
+          "nFired": 22,
           "nNot": 5,
-          "delta": 0.48,
+          "delta": 0.45,
           "ci": [
-            -0.37,
-            1.36
+            -0.41,
+            1.33
           ]
         },
         {
           "state": "HP rank in the lobby",
           "group": "bottom half",
-          "nFired": 23,
-          "nNot": 2,
+          "nFired": 26,
+          "nNot": 3,
           "delta": null,
           "ci": null
         }
@@ -1868,16 +1871,16 @@
     "STREAK_002": {
       "verdict": "unproven",
       "status": "exploratory",
-      "placementDelta": 1.93,
+      "placementDelta": 1.87,
       "ci": [
-        0.17,
-        3.57
+        0.11,
+        3.52
       ],
-      "matches": 74,
+      "matches": 81,
       "matchesFired": 5,
       "window": "4-5",
       "p": 0.078,
-      "q": 0.197,
+      "q": 0.243,
       "discovery": {
         "n": 0,
         "delta": null,
@@ -1889,7 +1892,7 @@
           "state": "HP at the cut round",
           "group": "HP 50+",
           "nFired": 1,
-          "nNot": 33,
+          "nNot": 36,
           "delta": null,
           "ci": null
         },
@@ -1897,7 +1900,7 @@
           "state": "HP at the cut round",
           "group": "HP under 50",
           "nFired": 4,
-          "nNot": 36,
+          "nNot": 40,
           "delta": null,
           "ci": null
         },
@@ -1905,7 +1908,7 @@
           "state": "HP rank in the lobby",
           "group": "top half",
           "nFired": 1,
-          "nNot": 34,
+          "nNot": 37,
           "delta": null,
           "ci": null
         },
@@ -1913,7 +1916,7 @@
           "state": "HP rank in the lobby",
           "group": "bottom half",
           "nFired": 4,
-          "nNot": 35,
+          "nNot": 39,
           "delta": null,
           "ci": null
         }
@@ -1924,7 +1927,7 @@
       "status": "exploratory",
       "placementDelta": null,
       "ci": null,
-      "matches": 77,
+      "matches": 84,
       "matchesFired": 15,
       "window": null,
       "p": null,
@@ -1938,8 +1941,8 @@
       "status": "exploratory",
       "placementDelta": null,
       "ci": null,
-      "matches": 77,
-      "matchesFired": 74,
+      "matches": 84,
+      "matchesFired": 81,
       "window": null,
       "p": null,
       "q": null,
@@ -1951,150 +1954,150 @@
       "verdict": "never-fired",
       "status": "exploratory",
       "placementDelta": null,
-      "matches": 77,
+      "matches": 84,
       "matchesFired": 0
     },
     "AUGMENT_003": {
       "verdict": "never-fired",
       "status": "exploratory",
       "placementDelta": null,
-      "matches": 77,
+      "matches": 84,
       "matchesFired": 0
     },
     "ITEM_004": {
       "verdict": "never-fired",
       "status": "exploratory",
       "placementDelta": null,
-      "matches": 77,
+      "matches": 84,
       "matchesFired": 0
     },
     "LEVEL_002": {
       "verdict": "never-fired",
       "status": "exploratory",
       "placementDelta": null,
-      "matches": 77,
+      "matches": 84,
       "matchesFired": 0
     },
     "POSITION_002": {
       "verdict": "never-fired",
       "status": "exploratory",
       "placementDelta": null,
-      "matches": 77,
+      "matches": 84,
       "matchesFired": 0
     },
     "SET17_001": {
       "verdict": "never-fired",
       "status": "exploratory",
       "placementDelta": null,
-      "matches": 77,
+      "matches": 84,
       "matchesFired": 0
     },
     "SET17_002": {
       "verdict": "never-fired",
       "status": "exploratory",
       "placementDelta": null,
-      "matches": 77,
+      "matches": 84,
       "matchesFired": 0
     },
     "SET17_003": {
       "verdict": "never-fired",
       "status": "exploratory",
       "placementDelta": null,
-      "matches": 77,
+      "matches": 84,
       "matchesFired": 0
     }
   },
   "categoryGrades": {
     "econ": {
       "verdict": "tracks",
-      "n": 77,
-      "rho": 0.41,
+      "n": 84,
+      "rho": 0.33,
       "ci": [
-        0.22,
-        0.58
+        0.12,
+        0.51
       ]
     },
     "streak": {
-      "verdict": "unproven",
-      "n": 77,
-      "rho": -0.2,
+      "verdict": "contradicts",
+      "n": 84,
+      "rho": -0.25,
       "ci": [
-        -0.43,
-        0.04
+        -0.45,
+        -0.02
       ]
     },
     "leveling": {
       "verdict": "unproven",
-      "n": 77,
+      "n": 84,
       "rho": 0.02,
       "ci": [
         -0.21,
-        0.25
+        0.24
       ]
     },
     "items": {
       "verdict": "unproven",
-      "n": 77,
-      "rho": 0.14,
+      "n": 84,
+      "rho": 0.02,
       "ci": [
-        -0.1,
-        0.38
+        -0.21,
+        0.24
       ]
     },
     "rolling": {
       "verdict": "unproven",
-      "n": 77,
-      "rho": 0.13,
+      "n": 84,
+      "rho": 0.16,
       "ci": [
-        -0.09,
+        -0.06,
         0.38
       ]
     },
     "traits": {
       "verdict": "untestable",
-      "n": 77,
+      "n": 84,
       "rho": null,
       "ci": null
     },
     "augments": {
       "verdict": "untestable",
-      "n": 70,
+      "n": 73,
       "rho": null,
       "ci": null
     },
     "positioning": {
       "verdict": "untestable",
-      "n": 77,
+      "n": 84,
       "rho": null,
       "ci": null
     },
     "hp": {
       "verdict": "tracks",
-      "n": 77,
-      "rho": 0.53,
+      "n": 84,
+      "rho": 0.51,
       "ci": [
-        0.34,
+        0.33,
         0.68
       ]
     },
     "board": {
       "verdict": "tracks",
-      "n": 77,
-      "rho": 0.32,
+      "n": 84,
+      "rho": 0.34,
       "ci": [
-        0.1,
-        0.52
+        0.12,
+        0.53
       ]
     },
     "comp": {
       "verdict": "untestable",
-      "n": 77,
+      "n": 84,
       "rho": null,
       "ci": null
     },
     "combat": {
       "verdict": "untestable",
-      "n": 77,
+      "n": 84,
       "rho": null,
       "ci": null
     },

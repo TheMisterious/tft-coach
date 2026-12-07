@@ -1,4 +1,5 @@
 import type { BoardState, Cell, MetaData } from '../shared/types';
+import { getItemData, resolveItemId } from '../enrichment/meta-lookup';
 
 // Normalizes a board/bench/opponent-board GEP payload into a BoardState.
 //
@@ -165,6 +166,31 @@ function itemCount(c: Cell): number {
 // Aurelion Sol fix above — which is what correctly promotes her over
 // Tahm Kench/Riven once she's rightfully in the pool, without ever
 // bypassing pool selection itself.
+// Finished items whose stats are damage (item-data.json tag 'offense').
+// Thief's Gloves rolls random items, so it says nothing about who the carry is.
+const RANDOM_ITEM_IDS = new Set(['TFT_Item_ThiefsGloves']);
+function offensiveItemCount(c: Cell, meta: MetaData): number {
+  return [c.item_1, c.item_2, c.item_3].filter(id => {
+    if (!id || id === '0' || RANDOM_ITEM_IDS.has(resolveItemId(id, meta))) return false;
+    const data = getItemData(id, meta);
+    return !!data && !data.isComponent && data.tags.includes('offense');
+  }).length;
+}
+
+// FIXED (2026-12-07, product plan FIX-001): the player's own item choices
+// now come before the static role tag. The tag gate picked the only
+// role:'carry' unit even when another committed unit held the damage items:
+// on a Set 18 board at 4-1 it chose Akali (one component) over Camille
+// (Infinity Edge + Sterak's Gage, 4x Akali's damage), and the report called
+// the carry "under-itemized". Across 90 recorded games with a 4-1 the
+// under-itemized-carry note fired in 42; in 30 of them another committed unit
+// held 2+ finished items. Now: among committed units (all units without that
+// signal), the one holding the most finished damage items is the carry,
+// ties to damage dealt. On a two-carry board, another damage-item holder that
+// dealt at least 1.5x as much wins. With no damage item on board, the older
+// tag/commitment/damage/cost order below still decides.
+const TWO_CARRY_DAMAGE_RATIO = 1.5;
+
 export function identifyCarry(
   units: Cell[],
   meta: MetaData,
@@ -173,6 +199,20 @@ export function identifyCarry(
 ): Cell {
   const tagged    = units.filter(u => meta.champions?.[u.name]?.role === 'carry');
   const committed = activeComp && activeComp.size > 0 ? units.filter(u => activeComp.has(u.name)) : [];
+
+  const evidencePool = committed.length > 0 ? committed : units;
+  const holders = evidencePool.filter(u => offensiveItemCount(u, meta) > 0);
+  if (holders.length > 0) {
+    const dmg = (u: Cell) => carryDamage?.get(u.name) ?? 0;
+    const ranked = [...holders].sort((a, b) =>
+      offensiveItemCount(b, meta) - offensiveItemCount(a, meta)
+      || dmg(b) - dmg(a)
+      || (meta.champions?.[b.name]?.tier ?? 0) - (meta.champions?.[a.name]?.tier ?? 0));
+    const best = ranked[0];
+    const challenger = ranked.slice(1).sort((a, b) => dmg(b) - dmg(a))[0];
+    if (challenger && dmg(best) > 0 && dmg(challenger) >= TWO_CARRY_DAMAGE_RATIO * dmg(best)) return challenger;
+    return best;
+  }
   const taggedAndCommitted = committed.filter(u => tagged.includes(u));
 
   const pool =

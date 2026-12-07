@@ -158,3 +158,58 @@ describe('identifyCarry', () => {
     expect(identifyCarry(units, meta, activeComp, carryDamage).name).toBe('TFT17_Nami');
   });
 });
+
+// FIX-001 (2026-12-07): the player's own damage items decide before role tags.
+describe('identifyCarry — damage items first', () => {
+  const item = (tags: string[], isComponent = false) => ({ name: 'x', isComponent, composition: [], tags, keyStats: {} });
+  function metaWithItems(champions: Record<string, ChampionMeta>): MetaData {
+    return {
+      ...makeMeta(champions),
+      itemData: {
+        IE: item(['offense']), STERAK: item(['offense', 'tank']), GUNBLADE: item(['offense']),
+        WARMOG: item(['tank']), BRAMBLE: item(['tank']), BF: item(['offense'], true),
+        TFT_Item_ThiefsGloves: item(['offense']),
+      },
+    };
+  }
+
+  it('regression: a flex unit holding damage items beats the only role:carry unit (Camille over Akali, Nov 12 game)', () => {
+    const meta = metaWithItems({
+      DA_18_Akali_AD: { name: 'Akali', tier: 1, role: 'carry', traits: [] },
+      DA_18_Camille:  { name: 'Camille', tier: 1, role: 'flex', traits: [] },
+    });
+    const units = [cell('DA_18_Akali_AD', { item_1: 'BF' }), cell('DA_18_Camille', { level: 3, item_1: 'STERAK', item_2: 'IE' })];
+    const activeComp = new Set(['DA_18_Akali_AD', 'DA_18_Camille']);
+    const dmg = new Map([['DA_18_Camille', 66206], ['DA_18_Akali_AD', 17616]]);
+    expect(identifyCarry(units, meta, activeComp, dmg).name).toBe('DA_18_Camille');
+  });
+
+  it('tank items do not make a carry: a top-damage unit with one damage item beats a tank holding two tank items', () => {
+    const meta = metaWithItems({
+      T_Jinx:   { name: 'Jinx', tier: 4, role: 'carry', traits: [] },
+      T_RekSai: { name: "Rek'Sai", tier: 2, role: 'flex', traits: [] },
+    });
+    const units = [cell('T_RekSai', { item_1: 'WARMOG', item_2: 'BRAMBLE' }), cell('T_Jinx', { item_1: 'IE' })];
+    expect(identifyCarry(units, meta, new Set(['T_Jinx', 'T_RekSai']), new Map([['T_Jinx', 108691], ['T_RekSai', 12944]])).name).toBe('T_Jinx');
+  });
+
+  it('two-carry board: a damage-item holder dealing 1.5x more beats the unit with more damage items', () => {
+    const meta = metaWithItems({
+      T_Zoe:    { name: 'Zoe', tier: 3, role: 'flex', traits: [] },
+      T_Viktor: { name: 'Viktor', tier: 3, role: 'carry', traits: [] },
+    });
+    const units = [cell('T_Zoe', { item_1: 'IE', item_2: 'GUNBLADE', item_3: 'STERAK' }), cell('T_Viktor', { item_1: 'GUNBLADE' })];
+    const both = new Set(['T_Zoe', 'T_Viktor']);
+    expect(identifyCarry(units, meta, both, new Map([['T_Zoe', 59512], ['T_Viktor', 104121]])).name).toBe('T_Viktor');
+    expect(identifyCarry(units, meta, both, new Map([['T_Zoe', 59512], ['T_Viktor', 70000]])).name).toBe('T_Zoe');
+  });
+
+  it("Thief's Gloves and components are not damage items", () => {
+    const meta = metaWithItems({
+      T_A: { name: 'A', tier: 2, role: 'carry', traits: [] },
+      T_B: { name: 'B', tier: 4, role: 'flex', traits: [] },
+    });
+    const units = [cell('T_A'), cell('T_B', { item_1: 'TFT_Item_ThiefsGloves', item_2: 'BF' })];
+    expect(identifyCarry(units, meta).name).toBe('T_A'); // falls through to the tag
+  });
+});

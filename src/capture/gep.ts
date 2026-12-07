@@ -4,6 +4,8 @@
 
 declare const overwolf: any; // injected by Overwolf's CEF host
 
+import { isPrivateSignal } from './private-signals';
+
 const TFT_FEATURES = [
   'gep_internal',
   'game_info',
@@ -58,13 +60,15 @@ export function fetchAndDispatchInitialState(
         resolve();
         return;
       }
-      console.log('[gep] getInfo raw payload:', JSON.stringify(payload));
+      // The raw payload includes the League client's login (credentials.*), so
+      // only its feature names reach the log.
+      console.log('[gep] getInfo features:', Object.keys(payload ?? {}).join(','));
       const res = payload as Record<string, Record<string, unknown>>;
       let count = 0;
       for (const [feature, data] of Object.entries(res)) {
         if (!data || typeof data !== 'object') continue;
         for (const [key, value] of Object.entries(data)) {
-          console.log(`[gep] initial state: ${feature}.${key} =`, value);
+          console.log(`[gep] initial state: ${feature}.${key} =`, isPrivateSignal(feature, key) ? '(private, not kept)' : value);
           onInfoUpdate(feature, key, value);
           count++;
         }

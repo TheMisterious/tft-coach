@@ -7,6 +7,7 @@ declare const window: any;
 import { safeParseGep } from './safe-parse';
 import { isInTft, handleGameModeUpdate, getGameMode } from './game-mode-gate';
 import { appendEvent } from '../ledger/ledger';
+import { isPrivateSignal } from './private-signals';
 
 type RawInfo = { feature: string; info: Record<string, Record<string, unknown>> };
 
@@ -36,7 +37,7 @@ export function resetMatchEndFlag(): void { matchEndFiredFromInfo = false; }
 export function injectInfoUpdate(feature: string, key: string, rawValue: unknown): void {
   const ts = Date.now();
   const value = safeParseGep(rawValue, null);
-  console.log(`[listeners] injectInfoUpdate: ${feature}.${key} raw=`, rawValue, 'parsed=', value);
+  console.log(`[listeners] injectInfoUpdate: ${feature}.${key}`, isPrivateSignal(feature, key) ? '(private, not kept)' : value);
   if (value === null) return;
 
   if (getGameMode() === 'unknown' && TFT_SIGNAL_INFO_FEATURES.has(feature)) {
@@ -79,6 +80,7 @@ export function injectInfoUpdate(feature: string, key: string, rawValue: unknown
       (feature === 'game_info'  && key === 'matchId')
     );
   if (!isInTft() && !allowPreGateMatchId) return;
+  if (isPrivateSignal(feature, key)) return;
 
   appendEvent({ ts, kind: 'info', feature, key, value });
 }
@@ -129,7 +131,7 @@ function onInfo(payload: RawInfo): void {
 
   for (const [key, raw] of Object.entries(inner)) {
     const value = safeParseGep(raw, null);
-    console.log(`[listeners] info update: ${feature}.${key} =`, value);
+    console.log(`[listeners] info update: ${feature}.${key} =`, isPrivateSignal(feature, key) ? '(private, not kept)' : value);
     if (value === null) continue;
 
     // Update the game-mode gate whenever match_info.game_mode arrives.
@@ -173,6 +175,7 @@ function onInfo(payload: RawInfo): void {
     const allowPreGateMatchId =
       getGameMode() === 'unknown' && feature === 'match_info' && key === 'pseudo_match_id';
     if (!isInTft() && !allowPreGateMatchId) continue;
+    if (isPrivateSignal(feature, key)) continue;
 
     appendEvent({ ts, kind: 'info', feature, key, value });
   }

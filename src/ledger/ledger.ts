@@ -8,6 +8,7 @@
 declare const overwolf: any;
 
 import type { LedgerEntry } from '../shared/types';
+import { stripPrivateLines } from '../capture/private-signals';
 
 let currentMatchId: string | null = null;
 let buffer: LedgerEntry[] = [];
@@ -129,6 +130,27 @@ export function appendToSavedLedger(matchId: string, entries: LedgerEntry[]): Pr
     );
   }));
   return pendingFlush;
+}
+
+// Rewrites a saved ledger without the private signals older versions kept
+// (src/capture/private-signals.ts). Chained on the same write promise as
+// every flush. Resolves to the number of lines removed (0: file untouched).
+export function scrubSavedLedger(matchId: string): Promise<number> {
+  const path = `${getLedgerDir()}/${matchId}.jsonl`;
+  let removed = 0;
+  pendingFlush = pendingFlush.then(() => new Promise<void>(resolve => {
+    overwolf.io.readFileContents(path, overwolf.io.enums.eEncoding.UTF8, (read: { success: boolean; content?: string }) => {
+      if (!read.success || !read.content) { resolve(); return; }
+      const scrubbed = stripPrivateLines(read.content);
+      if (scrubbed.removed === 0) { resolve(); return; }
+      overwolf.io.writeFileContents(path, scrubbed.content, overwolf.io.enums.eEncoding.UTF8, true, (result: { success: boolean; error?: string }) => {
+        if (result.success) removed = scrubbed.removed;
+        else console.error('[ledger] scrub failed:', result.error, '| path:', path);
+        resolve();
+      });
+    });
+  }));
+  return pendingFlush.then(() => removed);
 }
 
 // Resolves once all in-flight writeFileContents calls have completed.

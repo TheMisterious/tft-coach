@@ -29,7 +29,7 @@ import { getCurrentMatchId,
          flushSync,
          waitForFlush,
          forceMatchId,
-         getLedgerDir }           from '../ledger/ledger';
+         getLedgerDir, scrubSavedLedger }           from '../ledger/ledger';
 import { reconstructSnapshots }   from '../ledger/rounds';
 import type { MatchHistoryEntry } from '../coach/history-context';
 import { FEATURE_SCHEMA_VERSION } from '../shared/types';
@@ -559,6 +559,24 @@ function currentAppVersion(): Promise<string | null> {
   });
 }
 
+// 1.0.1 and earlier kept the League client's login (credentials.*) and account
+// ids in every Set 18+ ledger. Removed from new recordings at capture; this
+// cleans the ones already on disk, once, outside games. The flag is set only
+// after a full pass, so an interrupted pass resumes next launch.
+const PRIVATE_SCRUB_KEY = 'tft:ledgers-private-scrub';
+async function scrubPrivateSignalsOnce(): Promise<void> {
+  const state = (window as any).appState;
+  if (localStorage.getItem(PRIVATE_SCRUB_KEY) === '1') return;
+  let files = 0, lines = 0;
+  for (const m of listRecentMatches(1000)) {
+    if (state.gameRunning || state.matchActive || state.isProcessing) return;
+    const removed = await scrubSavedLedger(m.pseudo_match_id);
+    if (removed > 0) { files++; lines += removed; }
+  }
+  try { localStorage.setItem(PRIVATE_SCRUB_KEY, '1'); } catch { /* retried next launch */ }
+  console.log(`[bg] private-signal scrub done — ${lines} line(s) removed from ${files} ledger(s)`);
+}
+
 async function refreshReportsForNewVersion(): Promise<void> {
   const state = (window as any).appState;
   if (state.gameRunning || state.matchActive || state.isProcessing) return;
@@ -601,6 +619,7 @@ async function refreshReportsForNewVersion(): Promise<void> {
 
 setTimeout(async () => {
   await recoverUnreportedMatches();
+  await scrubPrivateSignalsOnce();
   await refreshReportsForNewVersion();
 }, RECOVERY_DELAY_MS);
 

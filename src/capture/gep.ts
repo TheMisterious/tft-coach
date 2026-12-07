@@ -18,6 +18,16 @@ const TFT_FEATURES = [
   'augments',
 ] as const;
 
+// Which requested features GEP said it supports at the last registration
+// (product plan CAP-006). Registration used to count as done as soon as ANY
+// feature was supported, so a feed that was down (augments, say) only showed
+// up later as an empty report section. Missing ones are retried within the
+// same budget; whatever is still missing is recorded in each match's ledger
+// (main.ts) so reports can say "the game's feed for X was down".
+let supportedFeatures: string[] = [];
+export function getSupportedFeatures(): string[] { return [...supportedFeatures]; }
+export function missingFeatures(): string[] { return TFT_FEATURES.filter(f => !supportedFeatures.includes(f)); }
+
 export async function registerTftFeatures(maxRetries = 15): Promise<boolean> {
   for (let i = 1; i <= maxRetries; i++) {
     const result = await new Promise<any>(
@@ -26,17 +36,23 @@ export async function registerTftFeatures(maxRetries = 15): Promise<boolean> {
 
     // Handle both new format { success: boolean } and old format { status: string }
     const ok = result?.success === true || result?.status === 'success';
-    if (ok && (result?.supportedFeatures?.length ?? 0) > 0) {
-      console.log('[gep] features registered:', JSON.stringify(result.supportedFeatures));
-      return true;
+    const supported: string[] = Array.isArray(result?.supportedFeatures) ? result.supportedFeatures : [];
+    if (ok && supported.length > 0) {
+      supportedFeatures = supported;
+      const missing = missingFeatures();
+      if (missing.length === 0 || i === maxRetries) {
+        console.log('[gep] features registered:', JSON.stringify(supported), missing.length ? `— still missing after ${i} attempt(s): ${missing.join(',')}` : '');
+        return true;
+      }
+      console.warn(`[gep] attempt ${i}/${maxRetries}: registered ${supported.length}, missing ${missing.join(',')} — retrying in 3s…`);
+    } else {
+      console.warn(`[gep] attempt ${i}/${maxRetries} failed — success=${result?.success} status=${result?.status} features=${supported.length}, retrying in 3s…`);
     }
-
-    console.warn(`[gep] attempt ${i}/${maxRetries} failed — success=${result?.success} status=${result?.status} features=${result?.supportedFeatures?.length ?? 0}, retrying in 3s…`);
     await new Promise(r => setTimeout(r, 3000));
   }
 
   console.error('[gep] failed to register features after all retries');
-  return false;
+  return supportedFeatures.length > 0;
 }
 
 // Fetch the current game state snapshot after feature registration.

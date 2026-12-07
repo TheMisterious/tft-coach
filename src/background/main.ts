@@ -9,7 +9,7 @@
 
 declare const overwolf: any;
 
-import { registerTftFeatures,
+import { registerTftFeatures, getSupportedFeatures, missingFeatures,
          fetchAndDispatchInitialState } from '../capture/gep';
 import { attachListeners,
          detachListeners,
@@ -115,7 +115,20 @@ function markMatchInProgress(reason: string): void {
   pushStatusToDesktop();
 }
 
-setOnMatchStarted(() => markMatchInProgress('match id'));
+setOnMatchStarted(() => {
+  markMatchInProgress('match id');
+  // CAP-006: which game feeds were live for this match, so a report built on a
+  // missing feed can say so instead of reading it as "nothing happened".
+  // Deferred: this callback runs before the match-id entry itself is appended,
+  // and that entry is what switches the ledger file. Once per match id.
+  setTimeout(() => {
+    const id = getCurrentMatchId();
+    if (!id || id === featuresRecordedFor) return;
+    featuresRecordedFor = id;
+    appendEvent({ ts: Date.now(), kind: 'info', feature: 'coachv', key: 'gep_features', value: { supported: getSupportedFeatures(), missing: missingFeatures() } });
+  }, 0);
+});
+let featuresRecordedFor: string | null = null;
 setOnRoundStarted(() => markMatchInProgress('round_start'));
 
 setOnGameModeChanged((mode) => {

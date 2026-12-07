@@ -33,6 +33,8 @@ const seasonRuleFiles: Record<string, RulesFile> = {
   set17: require('../../data/sets/set17/rules.season.json') as RulesFile,
   // eslint-disable-next-line @typescript-eslint/no-var-requires
   set18: require('../../data/sets/set18/rules.season.json') as RulesFile,
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  set19: require('../../data/sets/set19/rules.season.json') as RulesFile,
 };
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const mvpData = require('../../data/rules.mvp.json') as { mvp_top_20: Array<{ priority_rank: number; rule_id: string }> };

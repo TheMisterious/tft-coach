@@ -1,0 +1,7 @@
+{
+  "_comment": "Set 19 augment categories are not curated yet (2026-12-07). Empty buckets: augment checkers stay silent for Set 19 rather than guessing. Augment picks are not sent by the game anyway (see the product plan, CAP-005).",
+  "economy": [],
+  "combat": [],
+  "items": [],
+  "units": []
+}

@@ -148,6 +148,10 @@ describe('setIdFromChampionId', () => {
     ['DA_18_Sentry',      'set18'],
     ['DA_Gromp18_AP',     'set18'],
     ['DA_Taric18',        'set18'],
+    ['DA_19_Ahri',        'set19'],
+    ['DA_AkaliKDA19',     'set19'],
+    ['DA_Akali_TrueDamage19', 'set19'],
+    ['DA_BaronNashor19',  'set19'],
     ['TFT_Krug',          undefined], // PvE monster shared across sets
     ['DA_Component_BFSword', undefined],
     [undefined,           undefined],

@@ -40,6 +40,8 @@ const seasonNetworks: Record<string, SeasonNetwork> = {
   set17: require('../../data/sets/set17/rule-network.season.json') as SeasonNetwork,
   // eslint-disable-next-line @typescript-eslint/no-var-requires
   set18: require('../../data/sets/set18/rule-network.season.json') as SeasonNetwork,
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  set19: require('../../data/sets/set19/rule-network.season.json') as SeasonNetwork,
 };
 
 export type NodeKind = 'mechanic' | 'principle' | 'symptom';

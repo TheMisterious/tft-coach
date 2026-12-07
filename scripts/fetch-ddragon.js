@@ -101,12 +101,28 @@ function writeJson(filePath, data) {
 // an id without one is placed by membership instead: the set whose Community
 // Dragon `TFTSet<N>` roster lists it — and only when exactly one does, so a
 // shared id (the TFT_ PvE monsters) is still skipped as before.
+//
+// Set 19 arrived in Data Dragon (16.23.1, 2026-12) before Community Dragon had
+// any roster for it, so membership alone placed nothing. The id itself names
+// the set in the same shapes src/shared/set-id.ts reads from game recordings
+// (DA_19_Ahri, DA_AkaliKDA19, DA_Akali_TrueDamage19); those are tried after the
+// TFT<N>_ prefix and before membership.
+const DA_SET_PATTERNS = [/^DA_(\d+)_/, /^DA_[A-Za-z]+(\d+)(?:_|$)/, /^DA_[A-Za-z]+_[A-Za-z]+(\d+)$/];
+
+function setIdFromDaId(id) {
+  for (const re of DA_SET_PATTERNS) {
+    const m = re.exec(id);
+    if (m) return 'set' + m[1];
+  }
+  return null;
+}
+
 function groupChampionsBySet(championData, setIdsByApiName) {
   const bySet = {};
   for (const champ of Object.values(championData)) {
     const m = /^TFT(\d+)_/.exec(champ.id);
     const memberOf = setIdsByApiName.get(champ.id);
-    const setId = m ? 'set' + m[1] : memberOf?.size === 1 ? [...memberOf][0] : null;
+    const setId = m ? 'set' + m[1] : memberOf?.size === 1 ? [...memberOf][0] : setIdFromDaId(champ.id);
     if (!setId) continue; // TFTTutorial_/TFTEvent_ ids, or no single set's roster — not a real set
     (bySet[setId] ??= []).push(champ);
   }
@@ -307,7 +323,11 @@ async function main() {
     if (isComponent) componentCount++;
   }
   const itemDataPath = path.join(DATA_ROOT, 'core', 'item-data.json');
-  writeJson(itemDataPath, nextItemData);
+  // Additive: an item an older set's recordings still name stays readable after
+  // upstream drops it (the Set 19 fetch on 2026-12-07 would have removed Set 18's
+  // set-scoped items). Fresh upstream data wins for every id it still carries.
+  const { _comment: _itemDataComment, ...priorItemData } = readJsonIfExists(itemDataPath) ?? {};
+  writeJson(itemDataPath, { ...priorItemData, ...nextItemData });
   console.log(`[fetch-ddragon] item-data.json — ${itemDataCount} items (${componentCount} components) from Community Dragon`);
 
   // ── Core: item-aliases.json — GEP's id for an item Riot has since renamed ───
@@ -483,6 +503,9 @@ async function main() {
   // ── Core: augment names (id -> friendly name) — supplementary to augments.json's category buckets ──
   const augmentNamesPath = path.join(DATA_ROOT, 'core', 'augment-names.json');
   const nextAugmentNames = { _comment: 'Auto-fetched from Riot Data Dragon (tft-augments.json). Category buckets (economy/combat/items/units) are hand-curated separately in data/sets/set{N}/augments.json since Data Dragon does not categorize augments.' };
+  // Additive for the same reason as item-data.json: older sets' augment ids stay named.
+  const { _comment: _augmentNamesComment, ...priorAugmentNames } = readJsonIfExists(augmentNamesPath) ?? {};
+  Object.assign(nextAugmentNames, priorAugmentNames);
   for (const aug of Object.values(augmentsRes.data)) {
     nextAugmentNames[aug.id] = aug.name;
   }
@@ -503,25 +526,39 @@ async function main() {
 
     const championTraits = traitsByChampionApiName.get(setId) ?? new Map();
 
+    // champion-overrides.json: facts a set needs before Community Dragon has
+    // its roster (Set 19 at launch) — trait membership, the real cost of units
+    // Data Dragon files under tier 5, a distinct display name for two units
+    // that share one, and which units are unlockable. Every override names its
+    // source in the file. Community Dragon's traits win once they exist; the
+    // override's traits only fill a champion Community Dragon doesn't list.
+    const overridesRaw = readJsonIfExists(path.join(setDir, 'champion-overrides.json')) ?? {};
+    const { _comment: _overridesComment, _sources: _overrideSources, ...overrides } = overridesRaw;
+
     const championsPath = path.join(setDir, 'champions.json');
     const existingChampions = readJsonIfExists(championsPath) ?? {};
     const nextChampions = { ...existingChampions };
     let champsAdded = 0, champsRenamed = 0, traitsUpdated = 0;
     const newChampionIds = [];
-    for (const champ of champs) {
-      const tileIconUrl = tileIconByCharacterName.get(champ.id);
+    for (const rawChamp of champs) {
+      const override = overrides[rawChamp.id] ?? {};
+      const champ = { ...rawChamp, ...(override.name ? { name: override.name } : {}), ...(typeof override.tier === 'number' ? { tier: override.tier } : {}) };
+      // Data Dragon's own square art when Community Dragon has no tile yet.
+      const tileIconUrl = tileIconByCharacterName.get(champ.id)
+        ?? (rawChamp.image?.icon ? `https://ddragon.leagueoflegends.com/cdn/${version}/img/tft-champion/${rawChamp.image.icon}` : undefined);
       const icon = tileIconUrl ? { url: tileIconUrl } : undefined;
       // undefined (not found in Community Dragon's set data, e.g. a variant
       // id like TFT17_MissFortune_TraitClone) leaves traits as-is rather
       // than overwriting real data with an empty array.
-      const realTraits = championTraits.get(champ.id);
+      const realTraits = championTraits.get(champ.id) ?? (Array.isArray(override.traits) ? override.traits : undefined);
+      const unlock = override.unlock === true ? { unlock: true } : {};
       const prior = existingChampions[champ.id];
       if (prior) {
         if (prior.name !== champ.name || prior.tier !== champ.tier) champsRenamed++;
         if (realTraits && JSON.stringify(prior.traits) !== JSON.stringify(realTraits)) traitsUpdated++;
         nextChampions[champ.id] = {
           ...prior, name: champ.name, tier: champ.tier, icon,
-          traits: realTraits ?? prior.traits,
+          traits: realTraits ?? prior.traits, ...unlock,
         };
       } else {
         champsAdded++;
@@ -529,7 +566,7 @@ async function main() {
         // role is a strategic judgment call Community/Data Dragon doesn't
         // provide — flagged with a placeholder so it's easy to grep for and
         // hand-fill. traits ARE real official data now (see header comment).
-        nextChampions[champ.id] = { name: champ.name, tier: champ.tier, role: 'flex', traits: realTraits ?? [], icon };
+        nextChampions[champ.id] = { name: champ.name, tier: champ.tier, role: 'flex', traits: realTraits ?? [], icon, ...unlock };
       }
     }
     writeJson(championsPath, nextChampions);

@@ -1,0 +1,1168 @@
+{
+  "DA_19_Ahri": {
+    "name": "Ahri",
+    "tier": 4,
+    "role": "flex",
+    "traits": [
+      "K/DA",
+      "Choreographer"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_19_Ahri.png"
+    }
+  },
+  "DA_Akali_TrueDamage19": {
+    "name": "True Damage Akali",
+    "tier": 5,
+    "role": "flex",
+    "traits": [
+      "True Damage",
+      "Freestyle"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Akali_TrueDamage19.png"
+    },
+    "unlock": true
+  },
+  "DA_AkaliKDA19": {
+    "name": "K/DA Akali",
+    "tier": 5,
+    "role": "flex",
+    "traits": [
+      "K/DA"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_AkaliKDA19.png"
+    },
+    "unlock": true
+  },
+  "DA_Alistar19": {
+    "name": "Alistar",
+    "tier": 4,
+    "role": "flex",
+    "traits": [
+      "Country"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Alistar19.png"
+    },
+    "unlock": true
+  },
+  "DA_Alune19": {
+    "name": "Alune",
+    "tier": 4,
+    "role": "flex",
+    "traits": [
+      "Heartsteel",
+      "Manager",
+      "Prodigy"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Alune19.png"
+    },
+    "unlock": true
+  },
+  "DA_Amumu19": {
+    "name": "Amumu",
+    "tier": 3,
+    "role": "flex",
+    "traits": [
+      "Emo"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Amumu19.png"
+    }
+  },
+  "DA_Annie19": {
+    "name": "Annie",
+    "tier": 2,
+    "role": "flex",
+    "traits": [
+      "Ionic Spark",
+      "Arcanist",
+      "Juggernaut"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Annie19.png"
+    }
+  },
+  "DA_Aphelios19": {
+    "name": "Aphelios",
+    "tier": 5,
+    "role": "flex",
+    "traits": [
+      "Heartsteel"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Aphelios19.png"
+    },
+    "unlock": true
+  },
+  "DA_Ashe19": {
+    "name": "Ashe",
+    "tier": 2,
+    "role": "flex",
+    "traits": [
+      "Beach Pop",
+      "Swiftstriker"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Ashe19.png"
+    },
+    "unlock": true
+  },
+  "DA_Aurora19": {
+    "name": "Aurora",
+    "tier": 4,
+    "role": "flex",
+    "traits": [
+      "Ionic Spark",
+      "Renegade"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Aurora19.png"
+    }
+  },
+  "DA_Bard19": {
+    "name": "Bard",
+    "tier": 3,
+    "role": "flex",
+    "traits": [
+      "Jazz",
+      "Swiftstriker"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Bard19.png"
+    }
+  },
+  "DA_BaronNashor19": {
+    "name": "Baron Nashor",
+    "tier": 7,
+    "role": "flex",
+    "traits": [
+      "One Monster Band"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_BaronNashor19.png"
+    },
+    "unlock": true
+  },
+  "DA_Braum19": {
+    "name": "Braum",
+    "tier": 3,
+    "role": "flex",
+    "traits": [
+      "Illbeats",
+      "Juggernaut"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Braum19.png"
+    }
+  },
+  "DA_Briar19": {
+    "name": "Briar",
+    "tier": 3,
+    "role": "flex",
+    "traits": [
+      "Ionic Spark",
+      "Slayer"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Briar19.png"
+    }
+  },
+  "DA_Camille19": {
+    "name": "Camille",
+    "tier": 2,
+    "role": "flex",
+    "traits": [
+      "Rock",
+      "Slayer"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Camille19.png"
+    }
+  },
+  "DA_Draven19": {
+    "name": "Draven",
+    "tier": 3,
+    "role": "flex",
+    "traits": [
+      "Illbeats",
+      "Trickshot"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Draven19.png"
+    }
+  },
+  "DA_DrMundo19": {
+    "name": "Dr. Mundo",
+    "tier": 5,
+    "role": "flex",
+    "traits": [
+      "Record Mogul",
+      "Manager"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_DrMundo19.png"
+    }
+  },
+  "DA_Ekko19": {
+    "name": "Ekko",
+    "tier": 3,
+    "role": "flex",
+    "traits": [
+      "True Damage",
+      "Juggernaut",
+      "Prodigy"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Ekko19.png"
+    }
+  },
+  "DA_Elise19": {
+    "name": "Elise",
+    "tier": 1,
+    "role": "flex",
+    "traits": [
+      "Ionic Spark",
+      "Frontman"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Elise19.png"
+    }
+  },
+  "DA_Evelynn19": {
+    "name": "Evelynn",
+    "tier": 3,
+    "role": "flex",
+    "traits": [
+      "K/DA",
+      "Renegade"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Evelynn19.png"
+    },
+    "unlock": true
+  },
+  "DA_Ezreal19": {
+    "name": "Ezreal",
+    "tier": 2,
+    "role": "flex",
+    "traits": [
+      "Heartsteel",
+      "Encore"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Ezreal19.png"
+    }
+  },
+  "DA_Galio19": {
+    "name": "Galio",
+    "tier": 3,
+    "role": "flex",
+    "traits": [
+      "Jazz",
+      "Frontman"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Galio19.png"
+    }
+  },
+  "DA_Garen19": {
+    "name": "Garen",
+    "tier": 4,
+    "role": "flex",
+    "traits": [
+      "Synthwave",
+      "Choreographer"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Garen19.png"
+    }
+  },
+  "DA_Gnar19": {
+    "name": "Gnar",
+    "tier": 1,
+    "role": "flex",
+    "traits": [
+      "Pentakill",
+      "Trickshot"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Gnar19.png"
+    }
+  },
+  "DA_Gragas19": {
+    "name": "Gragas",
+    "tier": 2,
+    "role": "flex",
+    "traits": [
+      "K/DA",
+      "Juggernaut"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Gragas19.png"
+    }
+  },
+  "DA_Graves19": {
+    "name": "Graves",
+    "tier": 4,
+    "role": "flex",
+    "traits": [
+      "Beach Pop",
+      "Renegade"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Graves19.png"
+    }
+  },
+  "DA_Gwen19": {
+    "name": "Gwen",
+    "tier": 5,
+    "role": "flex",
+    "traits": [
+      "Ionic Spark",
+      "Melodic Heart"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Gwen19.png"
+    },
+    "unlock": true
+  },
+  "DA_Illaoi19": {
+    "name": "Illaoi",
+    "tier": 2,
+    "role": "flex",
+    "traits": [
+      "Illbeats",
+      "Frontman"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Illaoi19.png"
+    }
+  },
+  "DA_Janna19": {
+    "name": "Janna",
+    "tier": 5,
+    "role": "flex",
+    "traits": [
+      "Gu Feng",
+      "Windblessed",
+      "Prodigy"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Janna19.png"
+    },
+    "unlock": true
+  },
+  "DA_Jax19": {
+    "name": "Jax",
+    "tier": 2,
+    "role": "flex",
+    "traits": [
+      "EDM",
+      "Bodyguard",
+      "Swiftstriker"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Jax19.png"
+    }
+  },
+  "DA_Jhin19": {
+    "name": "Jhin",
+    "tier": 4,
+    "role": "flex",
+    "traits": [
+      "Classical",
+      "Encore"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Jhin19.png"
+    }
+  },
+  "DA_Jinx19": {
+    "name": "Jinx",
+    "tier": 4,
+    "role": "flex",
+    "traits": [
+      "Ionic Spark",
+      "Hitmaker"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Jinx19.png"
+    },
+    "unlock": true
+  },
+  "DA_Kaisa19": {
+    "name": "Kai'Sa",
+    "tier": 3,
+    "role": "flex",
+    "traits": [
+      "K/DA",
+      "Trickshot"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Kaisa19.png"
+    }
+  },
+  "DA_Karthus19": {
+    "name": "Karthus",
+    "tier": 2,
+    "role": "flex",
+    "traits": [
+      "Pentakill",
+      "Arcanist"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Karthus19.png"
+    }
+  },
+  "DA_Katarina19": {
+    "name": "Katarina",
+    "tier": 1,
+    "role": "flex",
+    "traits": [
+      "Classical",
+      "Slayer"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Katarina19.png"
+    }
+  },
+  "DA_Kayle19": {
+    "name": "Kayle",
+    "tier": 4,
+    "role": "flex",
+    "traits": [
+      "Pentakill",
+      "Swiftstriker"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Kayle19.png"
+    },
+    "unlock": true
+  },
+  "DA_Kayn19": {
+    "name": "Kayn",
+    "tier": 1,
+    "role": "flex",
+    "traits": [
+      "Heartsteel",
+      "Slayer"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Kayn19.png"
+    }
+  },
+  "DA_Kennen19": {
+    "name": "Kennen",
+    "tier": 1,
+    "role": "flex",
+    "traits": [
+      "True Damage",
+      "Bodyguard"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Kennen19.png"
+    }
+  },
+  "DA_Kobuko19": {
+    "name": "Kobuko",
+    "tier": 1,
+    "role": "flex",
+    "traits": [
+      "Hyperpop",
+      "Frontman"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Kobuko19.png"
+    },
+    "unlock": true
+  },
+  "DA_KSante19": {
+    "name": "K'Sante",
+    "tier": 3,
+    "role": "flex",
+    "traits": [
+      "Heartsteel",
+      "Bodyguard"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_KSante19.png"
+    }
+  },
+  "DA_LeeSin19": {
+    "name": "Lee Sin",
+    "tier": 5,
+    "role": "flex",
+    "traits": [
+      "Gu Feng"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_LeeSin19.png"
+    },
+    "unlock": true
+  },
+  "DA_Leona19": {
+    "name": "Leona",
+    "tier": 4,
+    "role": "flex",
+    "traits": [
+      "K/DA",
+      "Bodyguard",
+      "Manager"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Leona19.png"
+    }
+  },
+  "DA_Lillia19": {
+    "name": "Lillia",
+    "tier": 1,
+    "role": "flex",
+    "traits": [
+      "K/DA",
+      "Bodyguard"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Lillia19.png"
+    }
+  },
+  "DA_Locke19": {
+    "name": "Locke",
+    "tier": 4,
+    "role": "flex",
+    "traits": [
+      "Rock",
+      "Swiftstriker"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Locke19.png"
+    }
+  },
+  "DA_Lucian19": {
+    "name": "Lucian",
+    "tier": 2,
+    "role": "flex",
+    "traits": [
+      "Jazz",
+      "Hitmaker",
+      "Encore"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Lucian19.png"
+    }
+  },
+  "DA_Lulu19": {
+    "name": "Lulu",
+    "tier": 2,
+    "role": "flex",
+    "traits": [
+      "Hyperpop",
+      "Choreographer"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Lulu19.png"
+    },
+    "unlock": true
+  },
+  "DA_Lux19": {
+    "name": "Lux",
+    "tier": 2,
+    "role": "flex",
+    "traits": [
+      "Ionic Spark",
+      "Prodigy"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Lux19.png"
+    }
+  },
+  "DA_Malzahar19": {
+    "name": "Malzahar",
+    "tier": 3,
+    "role": "flex",
+    "traits": [
+      "Composer",
+      "Prodigy"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Malzahar19.png"
+    }
+  },
+  "DA_Mel19": {
+    "name": "Mel",
+    "tier": 4,
+    "role": "flex",
+    "traits": [
+      "R&B",
+      "Arcanist"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Mel19.png"
+    }
+  },
+  "DA_MissFortune19": {
+    "name": "Miss Fortune",
+    "tier": 5,
+    "role": "flex",
+    "traits": [
+      "8-Bit",
+      "Hitmaker"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_MissFortune19.png"
+    }
+  },
+  "DA_Mordekaiser19": {
+    "name": "Mordekaiser",
+    "tier": 5,
+    "role": "flex",
+    "traits": [
+      "Pentakill"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Mordekaiser19.png"
+    },
+    "unlock": true
+  },
+  "DA_Nasus19": {
+    "name": "Nasus",
+    "tier": 2,
+    "role": "flex",
+    "traits": [
+      "Classical",
+      "Bodyguard"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Nasus19.png"
+    }
+  },
+  "DA_Neeko19": {
+    "name": "Neeko",
+    "tier": 1,
+    "role": "flex",
+    "traits": [
+      "K/DA",
+      "Encore",
+      "Prodigy"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Neeko19.png"
+    }
+  },
+  "DA_Nidalee19": {
+    "name": "Nidalee",
+    "tier": 5,
+    "role": "flex",
+    "traits": [
+      "Mariachi",
+      "Choreographer"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Nidalee19.png"
+    }
+  },
+  "DA_Nunu19": {
+    "name": "Nunu & Willump",
+    "tier": 5,
+    "role": "flex",
+    "traits": [
+      "Disco",
+      "Frontman"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Nunu19.png"
+    }
+  },
+  "DA_Olaf19": {
+    "name": "Olaf",
+    "tier": 1,
+    "role": "flex",
+    "traits": [
+      "Pentakill",
+      "Rock",
+      "Juggernaut"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Olaf19.png"
+    }
+  },
+  "DA_Pyke19": {
+    "name": "Pyke",
+    "tier": 5,
+    "role": "flex",
+    "traits": [
+      "Rock",
+      "Renegade"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Pyke19.png"
+    },
+    "unlock": true
+  },
+  "DA_Qiyana19": {
+    "name": "Qiyana",
+    "tier": 2,
+    "role": "flex",
+    "traits": [
+      "True Damage",
+      "Renegade"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Qiyana19.png"
+    }
+  },
+  "DA_Rakan19": {
+    "name": "Rakan",
+    "tier": 7,
+    "role": "flex",
+    "traits": [
+      "Boy Band",
+      "Choreographer"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Rakan19.png"
+    },
+    "unlock": true
+  },
+  "DA_Rell19": {
+    "name": "Rell",
+    "tier": 5,
+    "role": "flex",
+    "traits": [
+      "R&B",
+      "Beat Master"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Rell19.png"
+    }
+  },
+  "DA_RenataGlasc19": {
+    "name": "Renata Glasc",
+    "tier": 2,
+    "role": "flex",
+    "traits": [
+      "Classical",
+      "Choreographer"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_RenataGlasc19.png"
+    }
+  },
+  "DA_Renekton19": {
+    "name": "Renekton",
+    "tier": 2,
+    "role": "flex",
+    "traits": [
+      "Beach Pop",
+      "Frontman"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Renekton19.png"
+    }
+  },
+  "DA_Samira19": {
+    "name": "Samira",
+    "tier": 2,
+    "role": "flex",
+    "traits": [
+      "Classical",
+      "Renegade",
+      "Trickshot"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Samira19.png"
+    },
+    "unlock": true
+  },
+  "DA_Senna19": {
+    "name": "Senna",
+    "tier": 3,
+    "role": "flex",
+    "traits": [
+      "True Damage",
+      "Hitmaker"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Senna19.png"
+    }
+  },
+  "DA_Seraphine19_Indie": {
+    "name": "Seraphine",
+    "tier": 2,
+    "role": "flex",
+    "traits": [
+      "Indie",
+      "Rising Star",
+      "Superstar"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Seraphine19_Indie.png"
+    },
+    "unlock": true
+  },
+  "DA_Sett19": {
+    "name": "Sett",
+    "tier": 1,
+    "role": "flex",
+    "traits": [
+      "Heartsteel",
+      "Frontman"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Sett19.png"
+    }
+  },
+  "DA_Shyvana19": {
+    "name": "Shyvana",
+    "tier": 4,
+    "role": "flex",
+    "traits": [
+      "Ionic Spark",
+      "Frontman"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Shyvana19.png"
+    }
+  },
+  "DA_Smeech19": {
+    "name": "Smeech",
+    "tier": 7,
+    "role": "flex",
+    "traits": [
+      "Jazz",
+      "Slayer"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Smeech19.png"
+    },
+    "unlock": true
+  },
+  "DA_Sona19": {
+    "name": "Sona",
+    "tier": 7,
+    "role": "flex",
+    "traits": [
+      "Producer",
+      "Collab"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Sona19.png"
+    },
+    "unlock": true
+  },
+  "DA_Swain19": {
+    "name": "Swain",
+    "tier": 3,
+    "role": "flex",
+    "traits": [
+      "Rock",
+      "Arcanist",
+      "Frontman"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Swain19.png"
+    }
+  },
+  "DA_Syndra19": {
+    "name": "Syndra",
+    "tier": 3,
+    "role": "flex",
+    "traits": [
+      "Beach Pop",
+      "Choreographer"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Syndra19.png"
+    }
+  },
+  "DA_Taliyah19": {
+    "name": "Taliyah",
+    "tier": 5,
+    "role": "flex",
+    "traits": [
+      "Beach Pop",
+      "Encore"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Taliyah19.png"
+    },
+    "unlock": true
+  },
+  "DA_Taric19": {
+    "name": "Taric",
+    "tier": 1,
+    "role": "flex",
+    "traits": [
+      "Beach Pop",
+      "Juggernaut"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Taric19.png"
+    }
+  },
+  "DA_Teemo19": {
+    "name": "Teemo",
+    "tier": 5,
+    "role": "flex",
+    "traits": [
+      "Hyperpop",
+      "Hype Man"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Teemo19.png"
+    },
+    "unlock": true
+  },
+  "DA_Thresh19": {
+    "name": "Thresh",
+    "tier": 4,
+    "role": "flex",
+    "traits": [
+      "Classical",
+      "Frontman"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Thresh19.png"
+    },
+    "unlock": true
+  },
+  "DA_Tibbers19": {
+    "name": "Tibbers",
+    "tier": 3,
+    "role": "flex",
+    "traits": [
+      "Ionic Spark",
+      "Bodyguard"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Tibbers19.png"
+    },
+    "unlock": true
+  },
+  "DA_Tristana19": {
+    "name": "Tristana",
+    "tier": 2,
+    "role": "flex",
+    "traits": [
+      "Hyperpop",
+      "Hitmaker"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Tristana19.png"
+    },
+    "unlock": true
+  },
+  "DA_TwistedFate19": {
+    "name": "Twisted Fate",
+    "tier": 5,
+    "role": "flex",
+    "traits": [
+      "Tango",
+      "Trickshot"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_TwistedFate19.png"
+    }
+  },
+  "DA_Varus19": {
+    "name": "Varus",
+    "tier": 1,
+    "role": "flex",
+    "traits": [
+      "Rock",
+      "Encore"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Varus19.png"
+    }
+  },
+  "DA_Vayne19": {
+    "name": "Vayne",
+    "tier": 4,
+    "role": "flex",
+    "traits": [
+      "Rock",
+      "Trickshot"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Vayne19.png"
+    },
+    "unlock": true
+  },
+  "DA_Vi19": {
+    "name": "Vi",
+    "tier": 5,
+    "role": "flex",
+    "traits": [
+      "EDM",
+      "Juggernaut"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Vi19.png"
+    }
+  },
+  "DA_Viego19": {
+    "name": "Viego",
+    "tier": 3,
+    "role": "flex",
+    "traits": [
+      "Pentakill",
+      "Choreographer",
+      "Slayer"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Viego19.png"
+    }
+  },
+  "DA_Vladimir19": {
+    "name": "Vladimir",
+    "tier": 5,
+    "role": "flex",
+    "traits": [
+      "Classical",
+      "Arcanist"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Vladimir19.png"
+    },
+    "unlock": true
+  },
+  "DA_Wukong19": {
+    "name": "Wukong",
+    "tier": 4,
+    "role": "flex",
+    "traits": [
+      "Gu Feng"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Wukong19.png"
+    },
+    "unlock": true
+  },
+  "DA_Xayah19": {
+    "name": "Xayah",
+    "tier": 4,
+    "role": "flex",
+    "traits": [
+      "Gu Feng",
+      "Hitmaker"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Xayah19.png"
+    }
+  },
+  "DA_Yasuo19": {
+    "name": "Yasuo",
+    "tier": 4,
+    "role": "flex",
+    "traits": [
+      "True Damage",
+      "Slayer"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Yasuo19.png"
+    },
+    "unlock": true
+  },
+  "DA_Yone19": {
+    "name": "Yone",
+    "tier": 4,
+    "role": "flex",
+    "traits": [
+      "Heartsteel",
+      "Slayer"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Yone19.png"
+    }
+  },
+  "DA_Yorick19": {
+    "name": "Yorick",
+    "tier": 4,
+    "role": "flex",
+    "traits": [
+      "Pentakill",
+      "Juggernaut"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Yorick19.png"
+    }
+  },
+  "DA_Yunara19": {
+    "name": "Yunara",
+    "tier": 1,
+    "role": "flex",
+    "traits": [
+      "Ionic Spark",
+      "Swiftstriker"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Yunara19.png"
+    }
+  },
+  "DA_Yuumi19": {
+    "name": "Yuumi",
+    "tier": 4,
+    "role": "flex",
+    "traits": [
+      "Illbeats",
+      "Encore"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Yuumi19.png"
+    }
+  },
+  "DA_Zac19": {
+    "name": "Zac",
+    "tier": 4,
+    "role": "flex",
+    "traits": [
+      "Beach Pop",
+      "Juggernaut"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Zac19.png"
+    },
+    "unlock": true
+  },
+  "DA_Zeri19": {
+    "name": "Zeri",
+    "tier": 5,
+    "role": "flex",
+    "traits": [
+      "Goth",
+      "Swiftstriker"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Zeri19.png"
+    }
+  },
+  "DA_Ziggs19": {
+    "name": "Ziggs",
+    "tier": 1,
+    "role": "flex",
+    "traits": [
+      "Hyperpop",
+      "Arcanist",
+      "Swiftstriker"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Ziggs19.png"
+    }
+  },
+  "DA_Zoe19": {
+    "name": "Zoe",
+    "tier": 1,
+    "role": "flex",
+    "traits": [
+      "Beach Pop",
+      "Arcanist"
+    ],
+    "icon": {
+      "url": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/DA_Zoe19.png"
+    }
+  }
+}

@@ -9590,5 +9590,47 @@
     "composition": [],
     "tags": [],
     "keyStats": {}
+  },
+  "DA_ReturningFriendUpgrade": {
+    "name": "Returning Friend",
+    "isComponent": false,
+    "composition": [],
+    "tags": [],
+    "keyStats": {}
+  },
+  "DA_18_GroveArmorUpgrade": {
+    "name": "Grove Armor",
+    "isComponent": false,
+    "composition": [],
+    "tags": [],
+    "keyStats": {}
+  },
+  "DA_18_DrizzleUpgrade": {
+    "name": "Drizzle",
+    "isComponent": false,
+    "composition": [],
+    "tags": [],
+    "keyStats": {}
+  },
+  "DA_RoomForAShroomUpgrade": {
+    "name": "Room for a Shroom",
+    "isComponent": false,
+    "composition": [],
+    "tags": [],
+    "keyStats": {}
+  },
+  "DA_RoomForAShroom": {
+    "name": "Room for a Shroom",
+    "isComponent": false,
+    "composition": [],
+    "tags": [],
+    "keyStats": {}
+  },
+  "DA_ReturningFriend": {
+    "name": "Returning Friend",
+    "isComponent": false,
+    "composition": [],
+    "tags": [],
+    "keyStats": {}
   }
 }

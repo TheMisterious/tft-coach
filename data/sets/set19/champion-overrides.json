@@ -1,0 +1,615 @@
+{
+  "_comment": "Set 19 (Prismatic Tour) facts Data Dragon 16.23.1 does not carry yet, applied by scripts/fetch-ddragon.js. Community Dragon had no Set 19 roster on 2026-12-07; once it does, its traits replace these. Costs: Data Dragon lists the four 7-cost unlockables as tier 5; tier 7 here is from the source below. Traits and unlock flags are single-source (SenseOS, PBE data of 2026-11-19, page updated 2026-12-05; Blitz and Mobalytics refused automated reads), so treat them as unverified until a Set 19 recording or Riot match data confirms them.",
+  "_sources": {
+    "traits_unlock_cost7": "https://senseos.gg/guides/tft/set-19-champions/ (read 2026-12-07)",
+    "names_costs": "Data Dragon 16.23.1 tft-champion.json"
+  },
+  "DA_19_Ahri": {
+    "traits": [
+      "K/DA",
+      "Choreographer"
+    ]
+  },
+  "DA_Akali_TrueDamage19": {
+    "traits": [
+      "True Damage",
+      "Freestyle"
+    ],
+    "name": "True Damage Akali",
+    "unlock": true
+  },
+  "DA_AkaliKDA19": {
+    "traits": [
+      "K/DA"
+    ],
+    "name": "K/DA Akali",
+    "unlock": true
+  },
+  "DA_Alistar19": {
+    "traits": [
+      "Country"
+    ],
+    "unlock": true
+  },
+  "DA_Alune19": {
+    "traits": [
+      "Heartsteel",
+      "Manager",
+      "Prodigy"
+    ],
+    "unlock": true
+  },
+  "DA_Amumu19": {
+    "traits": [
+      "Emo"
+    ]
+  },
+  "DA_Annie19": {
+    "traits": [
+      "Ionic Spark",
+      "Arcanist",
+      "Juggernaut"
+    ]
+  },
+  "DA_Aphelios19": {
+    "traits": [
+      "Heartsteel"
+    ],
+    "unlock": true
+  },
+  "DA_Ashe19": {
+    "traits": [
+      "Beach Pop",
+      "Swiftstriker"
+    ],
+    "unlock": true
+  },
+  "DA_Aurora19": {
+    "traits": [
+      "Ionic Spark",
+      "Renegade"
+    ]
+  },
+  "DA_Bard19": {
+    "traits": [
+      "Jazz",
+      "Swiftstriker"
+    ]
+  },
+  "DA_BaronNashor19": {
+    "traits": [
+      "One Monster Band"
+    ],
+    "tier": 7,
+    "unlock": true
+  },
+  "DA_Braum19": {
+    "traits": [
+      "Illbeats",
+      "Juggernaut"
+    ]
+  },
+  "DA_Briar19": {
+    "traits": [
+      "Ionic Spark",
+      "Slayer"
+    ]
+  },
+  "DA_Camille19": {
+    "traits": [
+      "Rock",
+      "Slayer"
+    ]
+  },
+  "DA_Draven19": {
+    "traits": [
+      "Illbeats",
+      "Trickshot"
+    ]
+  },
+  "DA_DrMundo19": {
+    "traits": [
+      "Record Mogul",
+      "Manager"
+    ]
+  },
+  "DA_Ekko19": {
+    "traits": [
+      "True Damage",
+      "Juggernaut",
+      "Prodigy"
+    ]
+  },
+  "DA_Elise19": {
+    "traits": [
+      "Ionic Spark",
+      "Frontman"
+    ]
+  },
+  "DA_Evelynn19": {
+    "traits": [
+      "K/DA",
+      "Renegade"
+    ],
+    "unlock": true
+  },
+  "DA_Ezreal19": {
+    "traits": [
+      "Heartsteel",
+      "Encore"
+    ]
+  },
+  "DA_Galio19": {
+    "traits": [
+      "Jazz",
+      "Frontman"
+    ]
+  },
+  "DA_Garen19": {
+    "traits": [
+      "Synthwave",
+      "Choreographer"
+    ]
+  },
+  "DA_Gnar19": {
+    "traits": [
+      "Pentakill",
+      "Trickshot"
+    ]
+  },
+  "DA_Gragas19": {
+    "traits": [
+      "K/DA",
+      "Juggernaut"
+    ]
+  },
+  "DA_Graves19": {
+    "traits": [
+      "Beach Pop",
+      "Renegade"
+    ]
+  },
+  "DA_Gwen19": {
+    "traits": [
+      "Ionic Spark",
+      "Melodic Heart"
+    ],
+    "unlock": true
+  },
+  "DA_Illaoi19": {
+    "traits": [
+      "Illbeats",
+      "Frontman"
+    ]
+  },
+  "DA_Janna19": {
+    "traits": [
+      "Gu Feng",
+      "Windblessed",
+      "Prodigy"
+    ],
+    "unlock": true
+  },
+  "DA_Jax19": {
+    "traits": [
+      "EDM",
+      "Bodyguard",
+      "Swiftstriker"
+    ]
+  },
+  "DA_Jhin19": {
+    "traits": [
+      "Classical",
+      "Encore"
+    ]
+  },
+  "DA_Jinx19": {
+    "traits": [
+      "Ionic Spark",
+      "Hitmaker"
+    ],
+    "unlock": true
+  },
+  "DA_Kaisa19": {
+    "traits": [
+      "K/DA",
+      "Trickshot"
+    ]
+  },
+  "DA_Karthus19": {
+    "traits": [
+      "Pentakill",
+      "Arcanist"
+    ]
+  },
+  "DA_Katarina19": {
+    "traits": [
+      "Classical",
+      "Slayer"
+    ]
+  },
+  "DA_Kayle19": {
+    "traits": [
+      "Pentakill",
+      "Swiftstriker"
+    ],
+    "unlock": true
+  },
+  "DA_Kayn19": {
+    "traits": [
+      "Heartsteel",
+      "Slayer"
+    ]
+  },
+  "DA_Kennen19": {
+    "traits": [
+      "True Damage",
+      "Bodyguard"
+    ]
+  },
+  "DA_Kobuko19": {
+    "traits": [
+      "Hyperpop",
+      "Frontman"
+    ],
+    "unlock": true
+  },
+  "DA_KSante19": {
+    "traits": [
+      "Heartsteel",
+      "Bodyguard"
+    ]
+  },
+  "DA_LeeSin19": {
+    "traits": [
+      "Gu Feng"
+    ],
+    "unlock": true
+  },
+  "DA_Leona19": {
+    "traits": [
+      "K/DA",
+      "Bodyguard",
+      "Manager"
+    ]
+  },
+  "DA_Lillia19": {
+    "traits": [
+      "K/DA",
+      "Bodyguard"
+    ]
+  },
+  "DA_Locke19": {
+    "traits": [
+      "Rock",
+      "Swiftstriker"
+    ]
+  },
+  "DA_Lucian19": {
+    "traits": [
+      "Jazz",
+      "Hitmaker",
+      "Encore"
+    ]
+  },
+  "DA_Lulu19": {
+    "traits": [
+      "Hyperpop",
+      "Choreographer"
+    ],
+    "unlock": true
+  },
+  "DA_Lux19": {
+    "traits": [
+      "Ionic Spark",
+      "Prodigy"
+    ]
+  },
+  "DA_Malzahar19": {
+    "traits": [
+      "Composer",
+      "Prodigy"
+    ]
+  },
+  "DA_Mel19": {
+    "traits": [
+      "R&B",
+      "Arcanist"
+    ]
+  },
+  "DA_MissFortune19": {
+    "traits": [
+      "8-Bit",
+      "Hitmaker"
+    ]
+  },
+  "DA_Mordekaiser19": {
+    "traits": [
+      "Pentakill"
+    ],
+    "unlock": true
+  },
+  "DA_Nasus19": {
+    "traits": [
+      "Classical",
+      "Bodyguard"
+    ]
+  },
+  "DA_Neeko19": {
+    "traits": [
+      "K/DA",
+      "Encore",
+      "Prodigy"
+    ]
+  },
+  "DA_Nidalee19": {
+    "traits": [
+      "Mariachi",
+      "Choreographer"
+    ]
+  },
+  "DA_Nunu19": {
+    "traits": [
+      "Disco",
+      "Frontman"
+    ]
+  },
+  "DA_Olaf19": {
+    "traits": [
+      "Pentakill",
+      "Rock",
+      "Juggernaut"
+    ]
+  },
+  "DA_Pyke19": {
+    "traits": [
+      "Rock",
+      "Renegade"
+    ],
+    "unlock": true
+  },
+  "DA_Qiyana19": {
+    "traits": [
+      "True Damage",
+      "Renegade"
+    ]
+  },
+  "DA_Rakan19": {
+    "traits": [
+      "Boy Band",
+      "Choreographer"
+    ],
+    "tier": 7,
+    "unlock": true
+  },
+  "DA_Rell19": {
+    "traits": [
+      "R&B",
+      "Beat Master"
+    ]
+  },
+  "DA_RenataGlasc19": {
+    "traits": [
+      "Classical",
+      "Choreographer"
+    ]
+  },
+  "DA_Renekton19": {
+    "traits": [
+      "Beach Pop",
+      "Frontman"
+    ]
+  },
+  "DA_Samira19": {
+    "traits": [
+      "Classical",
+      "Renegade",
+      "Trickshot"
+    ],
+    "unlock": true
+  },
+  "DA_Senna19": {
+    "traits": [
+      "True Damage",
+      "Hitmaker"
+    ]
+  },
+  "DA_Seraphine19_Indie": {
+    "traits": [
+      "Indie",
+      "Rising Star",
+      "Superstar"
+    ],
+    "unlock": true
+  },
+  "DA_Sett19": {
+    "traits": [
+      "Heartsteel",
+      "Frontman"
+    ]
+  },
+  "DA_Shyvana19": {
+    "traits": [
+      "Ionic Spark",
+      "Frontman"
+    ]
+  },
+  "DA_Smeech19": {
+    "traits": [
+      "Jazz",
+      "Slayer"
+    ],
+    "tier": 7,
+    "unlock": true
+  },
+  "DA_Sona19": {
+    "traits": [
+      "Producer",
+      "Collab"
+    ],
+    "tier": 7,
+    "unlock": true
+  },
+  "DA_Swain19": {
+    "traits": [
+      "Rock",
+      "Arcanist",
+      "Frontman"
+    ]
+  },
+  "DA_Syndra19": {
+    "traits": [
+      "Beach Pop",
+      "Choreographer"
+    ]
+  },
+  "DA_Taliyah19": {
+    "traits": [
+      "Beach Pop",
+      "Encore"
+    ],
+    "unlock": true
+  },
+  "DA_Taric19": {
+    "traits": [
+      "Beach Pop",
+      "Juggernaut"
+    ]
+  },
+  "DA_Teemo19": {
+    "traits": [
+      "Hyperpop",
+      "Hype Man"
+    ],
+    "unlock": true
+  },
+  "DA_Thresh19": {
+    "traits": [
+      "Classical",
+      "Frontman"
+    ],
+    "unlock": true
+  },
+  "DA_Tibbers19": {
+    "traits": [
+      "Ionic Spark",
+      "Bodyguard"
+    ],
+    "unlock": true
+  },
+  "DA_Tristana19": {
+    "traits": [
+      "Hyperpop",
+      "Hitmaker"
+    ],
+    "unlock": true
+  },
+  "DA_TwistedFate19": {
+    "traits": [
+      "Tango",
+      "Trickshot"
+    ]
+  },
+  "DA_Varus19": {
+    "traits": [
+      "Rock",
+      "Encore"
+    ]
+  },
+  "DA_Vayne19": {
+    "traits": [
+      "Rock",
+      "Trickshot"
+    ],
+    "unlock": true
+  },
+  "DA_Vi19": {
+    "traits": [
+      "EDM",
+      "Juggernaut"
+    ]
+  },
+  "DA_Viego19": {
+    "traits": [
+      "Pentakill",
+      "Choreographer",
+      "Slayer"
+    ]
+  },
+  "DA_Vladimir19": {
+    "traits": [
+      "Classical",
+      "Arcanist"
+    ],
+    "unlock": true
+  },
+  "DA_Wukong19": {
+    "traits": [
+      "Gu Feng"
+    ],
+    "unlock": true
+  },
+  "DA_Xayah19": {
+    "traits": [
+      "Gu Feng",
+      "Hitmaker"
+    ]
+  },
+  "DA_Yasuo19": {
+    "traits": [
+      "True Damage",
+      "Slayer"
+    ],
+    "unlock": true
+  },
+  "DA_Yone19": {
+    "traits": [
+      "Heartsteel",
+      "Slayer"
+    ]
+  },
+  "DA_Yorick19": {
+    "traits": [
+      "Pentakill",
+      "Juggernaut"
+    ]
+  },
+  "DA_Yunara19": {
+    "traits": [
+      "Ionic Spark",
+      "Swiftstriker"
+    ]
+  },
+  "DA_Yuumi19": {
+    "traits": [
+      "Illbeats",
+      "Encore"
+    ]
+  },
+  "DA_Zac19": {
+    "traits": [
+      "Beach Pop",
+      "Juggernaut"
+    ],
+    "unlock": true
+  },
+  "DA_Zeri19": {
+    "traits": [
+      "Goth",
+      "Swiftstriker"
+    ]
+  },
+  "DA_Ziggs19": {
+    "traits": [
+      "Hyperpop",
+      "Arcanist",
+      "Swiftstriker"
+    ]
+  },
+  "DA_Zoe19": {
+    "traits": [
+      "Beach Pop",
+      "Arcanist"
+    ]
+  }
+}

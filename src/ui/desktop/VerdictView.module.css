@@ -29,3 +29,8 @@
 .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
 .chip { font-size: 11.5px; padding: 1px 7px; border-radius: 10px; background: #313244; color: #bac2de; }
 .k { font-size: 10.5px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: #6c7086; margin-top: 6px; }
+.mixRow { margin: 0 0 16px; }
+.mix { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: #313244; }
+.mixPhys { background: #fab387; }
+.mixMagic { background: #89b4fa; }
+.mixTrue { background: #cdd6f4; }

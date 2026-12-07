@@ -66,6 +66,17 @@ export function VerdictView({ verdict, windows = [] }: Props) {
         </div>
       </div>
 
+      {verdict.damageMix && verdict.damageMixLine && (
+        <div className={styles.mixRow}>
+          <div className={styles.mix} aria-hidden="true">
+            <div className={styles.mixPhys} style={{ width: `${100 * verdict.damageMix.physical}%` }} />
+            <div className={styles.mixMagic} style={{ width: `${100 * verdict.damageMix.magic}%` }} />
+            <div className={styles.mixTrue} style={{ width: `${100 * verdict.damageMix.true}%` }} />
+          </div>
+          <p className={styles.text}>{verdict.damageMixLine}</p>
+        </div>
+      )}
+
       {verdict.keyWindows.length > 0 && (
         <>
           <div className={styles.sectionTitle}>The moments that mattered</div>

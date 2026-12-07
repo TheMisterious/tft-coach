@@ -1070,12 +1070,22 @@ export interface KeyWindow {
   decisions: number;      // counted decisions between this window and the next
 }
 
+// Share of opponent damage by type in your player fights (src/coach/damage-mix.ts).
+export interface DamageMix {
+  fights: number;
+  physical: number;
+  magic: number;
+  true: number;
+}
+
 export interface GameVerdict {
   shops: { shops: number; shown: number; expected: number; expectedLow: number; read: 'below' | 'about' | 'above' | 'not-enough' };
   decisions: VerdictDecision[];
   shopsLine: string;
   decisionsLine: string;
   keyWindows: KeyWindow[];
+  damageMix?: DamageMix;
+  damageMixLine?: string;
 }
 
 // data/sets/set{N}/shop.json — see src/coach/shop-odds.ts.

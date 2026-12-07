@@ -161,7 +161,7 @@ describe('identifyCarry', () => {
 
 // FIX-001 (2026-12-07): the player's own damage items decide before role tags.
 describe('identifyCarry — damage items first', () => {
-  const item = (tags: string[], isComponent = false) => ({ name: 'x', isComponent, composition: [], tags, keyStats: {} });
+  const item = (tags: Array<'offense' | 'tank' | 'sustain'>, isComponent = false) => ({ name: 'x', isComponent, composition: [], tags, keyStats: {} });
   function metaWithItems(champions: Record<string, ChampionMeta>): MetaData {
     return {
       ...makeMeta(champions),

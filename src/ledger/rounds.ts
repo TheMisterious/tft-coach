@@ -53,14 +53,30 @@ function splitBattleStatsBySide(
   if (!Array.isArray(teams) || teams.length < 2) return undefined;
 
   const ownNames = new Set(boardChampionIds(ownBoard));
+  // The damage-type split rides in the same payload (phy_/mag_/true_ dmg and
+  // blocked) and was dropped until 2026-12-07 (product plan FND-001); the raw
+  // ledgers kept it, so every recorded game has it on rebuild. A field GEP
+  // left out stays undefined rather than reading as 0.
+  const num = (v: unknown): number | undefined => (v === undefined || v === null || v === '' ? undefined : Number(v));
   const toStats = (units: Array<Record<string, unknown>> | undefined): CombatUnitStats[] =>
-    (units ?? []).map(u => ({
-      name:         String(u.name ?? ''),
-      totalDamage:  Number(u.total_dmg ?? 0),
-      totalBlocked: Number(u.total_blocked ?? 0),
-      healed:       Number(u.healed ?? 0),
-      shielded:     Number(u.shielded ?? 0),
-    }));
+    (units ?? []).map(u => {
+      const typed = {
+        physicalDamage:  num(u.phy_dmg),
+        magicDamage:     num(u.mag_dmg),
+        trueDamage:      num(u.true_dmg),
+        physicalBlocked: num(u.phy_blocked),
+        magicBlocked:    num(u.mag_blocked),
+        trueBlocked:     num(u.true_blocked),
+      };
+      return {
+        name:         String(u.name ?? ''),
+        totalDamage:  Number(u.total_dmg ?? 0),
+        totalBlocked: Number(u.total_blocked ?? 0),
+        healed:       Number(u.healed ?? 0),
+        shielded:     Number(u.shielded ?? 0),
+        ...Object.fromEntries(Object.entries(typed).filter(([, v]) => v !== undefined && Number.isFinite(v))),
+      };
+    });
 
   const overlap = (units: Array<Record<string, unknown>> | undefined) =>
     (units ?? []).filter(u => ownNames.has(String(u.name ?? ''))).length;

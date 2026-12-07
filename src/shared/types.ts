@@ -38,6 +38,10 @@ export interface CombatUnitStats {
   physicalDamage?: number;
   magicDamage?: number;
   trueDamage?: number;
+  /** `totalBlocked` split the same way (`phy_blocked` / `mag_blocked` / `true_blocked`). */
+  physicalBlocked?: number;
+  magicBlocked?: number;
+  trueBlocked?: number;
 }
 
 export interface BattleStats {
